@@ -17,7 +17,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  BRAND_LOGO_KEY,
   CONTACT_ADDRESS,
   CONTACT_EMAIL,
   CONTACT_MAPS_LINK_URL,
@@ -912,83 +911,6 @@ export const DetailModal: React.FC<DetailModalProps> = ({
         >
           {t.modals.detailSimulate}
         </a>
-      </div>
-    </div>
-  );
-};
-
-interface AssetManagerModalProps {
-  open: boolean;
-  t: Translations;
-  products: ProductItem[];
-  onClose: () => void;
-  onApplyAsset: (key: string, file: File) => void;
-}
-
-export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
-  open,
-  t,
-  products,
-  onClose,
-  onApplyAsset,
-}) => {
-  if (!open) return null;
-
-  const items = [
-    { key: BRAND_LOGO_KEY, label: t.modals.assetLogoLabel },
-    ...products.map((p) => ({ key: p.file, label: p.name })),
-  ];
-
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="w-full max-w-2xl bg-white rounded-2xl overflow-hidden border border-[#d4d4d4] shadow-2xl max-h-[85vh] flex flex-col">
-        <div className="px-6 py-4 bg-[#f8f8f8] border-b border-[#d4d4d4] flex items-center justify-between gap-4">
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#0d0d0d]">
-              {t.modals.assetTitle}
-            </h3>
-            <p className="text-xs text-[#525252]">{t.modals.assetSub}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#737373] hover:bg-[#e5e5e5] hover:text-[#0d0d0d] cursor-pointer shrink-0"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="p-6 overflow-y-auto space-y-3">
-          {items.map((it) => (
-            <div
-              key={it.key}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[#f8f8f8] border border-[#d4d4d4] p-3"
-            >
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-[#0d0d0d]">{it.label}</p>
-                <p className="text-[10px] text-[#737373] font-mono truncate">{it.key}</p>
-              </div>
-              <label className="shrink-0 inline-block px-3.5 py-1.5 rounded-lg bg-[#0d0d0d] text-white text-[11px] font-bold uppercase tracking-wider cursor-pointer hover:border-[#f97316] border border-[#0d0d0d] text-center">
-                {t.modals.assetChooseBtn}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) onApplyAsset(it.key, f);
-                  }}
-                />
-              </label>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

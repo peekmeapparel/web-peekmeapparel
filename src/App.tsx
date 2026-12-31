@@ -1,14 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
-  BRAND_LOGO_KEY,
   BRAND_LOGO_URL,
   ColorSwatch,
   FabricType,
   Lang,
   PageView,
   ProductId,
-  ProductItem,
-  ProductVariant,
   ShopFilterPreset,
   colorsData,
   productsData,
@@ -22,17 +19,14 @@ import { GuidePage } from './components/GuidePage';
 import { FaqPage } from './components/FaqPage';
 import { AboutPage } from './components/AboutPage';
 import { ContactPage } from './components/ContactPage';
-import { ShopProductManagerModal } from './components/ShopProductManagerModal';
 import { FabricGuide } from './components/FabricGuide';
 import { AboutSection } from './components/AboutSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import {
-  AssetManagerModal,
   DetailModal,
   FloatingWhatsApp,
   SearchModal,
-  Toast,
 } from './components/ModalsAndDrawers';
 
 const LANG_STORAGE_KEY = 'peekme_lang_v1';
@@ -51,28 +45,15 @@ export default function App() {
   const [pageView, setPageView] = useState<PageView>('home');
   const [shopPreset, setShopPreset] = useState<ShopFilterPreset>({ category: 'all' });
   const [shopPresetVersion, setShopPresetVersion] = useState(0);
-  const [catalogProducts, setCatalogProducts] = useState<ProductItem[]>(productsData);
 
-  const [localOverrides, setLocalOverrides] = useState<Record<string, string>>({});
   const [activeSection, setActiveSection] = useState('home');
   const [searchOpen, setSearchOpen] = useState(false);
-  const [assetModalOpen, setAssetModalOpen] = useState(false);
-  const [shopManagerOpen, setShopManagerOpen] = useState(false);
   const [detailProductId, setDetailProductId] = useState<ProductId | null>(null);
   const [activeColor, setActiveColor] = useState<ColorSwatch>(colorsData[0]);
   const [guideFocus, setGuideFocus] = useState<{ sectionId?: string | null; fabric?: FabricType | null; version: number }>({ version: 0 });
   const [faqFocus, setFaqFocus] = useState<{ faqId?: string | null; version: number }>({ version: 0 });
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
-
-  const toastTimerRef = useRef<number | null>(null);
 
   const t = translations[lang];
-
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 3000);
-  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -92,8 +73,6 @@ export default function App() {
       }
       if (e.key === 'Escape') {
         setSearchOpen(false);
-        setAssetModalOpen(false);
-        setShopManagerOpen(false);
         setDetailProductId(null);
       }
     };
@@ -186,68 +165,7 @@ export default function App() {
     setActiveColor(swatch);
   }, []);
 
-  const handleApplyAsset = (key: string, file: File) => {
-    const url = URL.createObjectURL(file);
-    setLocalOverrides((prev) => ({ ...prev, [key]: url }));
-    showToast(t.toasts.assetUpdated);
-  };
-
-  // Dynamic Shop Product & Bulk Variant Management
-  const handleAddVariantsToProduct = useCallback(
-    (productId: ProductId, newVariants: ProductVariant[]) => {
-      let productName = '';
-      setCatalogProducts((prev) =>
-        prev.map((p) => {
-          if (p.id !== productId) return p;
-          productName = p.name;
-          const nextFamilies = Array.from(
-            new Set([...p.colorFamilies, ...newVariants.map((v) => v.family)])
-          );
-          const nextPatterns = Array.from(
-            new Set([...p.colorPatterns, ...newVariants.map((v) => v.pattern)])
-          );
-          return {
-            ...p,
-            colorFamilies: nextFamilies,
-            colorPatterns: nextPatterns,
-            variants: [...p.variants, ...newVariants],
-          };
-        })
-      );
-      showToast(t.toasts.variantAdded(newVariants.length, productName || String(productId)));
-    },
-    [showToast, t.toasts]
-  );
-
-  const handleRemoveVariantFromProduct = useCallback((productId: ProductId, variantId: string) => {
-    setCatalogProducts((prev) =>
-      prev.map((p) => {
-        if (p.id !== productId) return p;
-        return {
-          ...p,
-          variants: p.variants.filter((v) => v.id !== variantId),
-        };
-      })
-    );
-  }, []);
-
-  const handleCreateProduct = useCallback(
-    (product: ProductItem) => {
-      setCatalogProducts((prev) => [product, ...prev]);
-      showToast(t.toasts.productCreated(product.name));
-    },
-    [showToast, t.toasts]
-  );
-
-  const handleDeleteProduct = useCallback(
-    (productId: ProductId) => {
-      setCatalogProducts((prev) => prev.filter((p) => p.id !== productId));
-      showToast(t.toasts.productDeleted);
-    },
-    [showToast, t.toasts]
-  );
-
-  const logoUrl = localOverrides[BRAND_LOGO_KEY] || BRAND_LOGO_URL;
+  const logoUrl = BRAND_LOGO_URL;
 
   return (
     <div className="min-h-screen bg-white text-[#0d0d0d]">
@@ -281,7 +199,7 @@ export default function App() {
           <GuidePage
             lang={lang}
             t={t}
-            products={catalogProducts}
+            products={productsData}
             activeColor={activeColor}
             initialSection={guideFocus.sectionId}
             initialFabric={guideFocus.fabric}
@@ -311,13 +229,11 @@ export default function App() {
           <ShopPage
             lang={lang}
             t={t}
-            products={catalogProducts}
-            localOverrides={localOverrides}
+            products={productsData}
             initialPreset={shopPreset}
             presetVersion={shopPresetVersion}
             onBackHome={() => handleNavigateHome('home')}
             onOpenDetail={(id) => setDetailProductId(id)}
-            onOpenManager={() => setShopManagerOpen(true)}
           />
         ) : (
           <>
@@ -357,7 +273,7 @@ export default function App() {
         open={searchOpen}
         lang={lang}
         t={t}
-        products={catalogProducts}
+        products={productsData}
         onClose={() => setSearchOpen(false)}
         onPickProduct={(product) =>
           handleNavigateShop({
@@ -400,31 +316,9 @@ export default function App() {
         productId={detailProductId}
         lang={lang}
         t={t}
-        products={catalogProducts}
+        products={productsData}
         onClose={() => setDetailProductId(null)}
       />
-
-      <AssetManagerModal
-        open={assetModalOpen}
-        t={t}
-        products={catalogProducts}
-        onClose={() => setAssetModalOpen(false)}
-        onApplyAsset={handleApplyAsset}
-      />
-
-      <ShopProductManagerModal
-        open={shopManagerOpen}
-        lang={lang}
-        t={t}
-        products={catalogProducts}
-        onClose={() => setShopManagerOpen(false)}
-        onAddVariantsToProduct={handleAddVariantsToProduct}
-        onRemoveVariantFromProduct={handleRemoveVariantFromProduct}
-        onCreateProduct={handleCreateProduct}
-        onDeleteProduct={handleDeleteProduct}
-      />
-
-      <Toast message={toastMsg} />
     </div>
   );
 }

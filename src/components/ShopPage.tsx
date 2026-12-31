@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
-  ImagePlus,
   Minus,
   Plus,
   SlidersHorizontal,
@@ -103,12 +102,10 @@ interface ShopPageProps {
   lang: Lang;
   t: Translations;
   products: ProductItem[];
-  localOverrides: Record<string, string>;
   initialPreset: ShopFilterPreset;
   presetVersion: number;
   onBackHome: () => void;
   onOpenDetail: (productId: ProductId) => void;
-  onOpenManager: () => void;
   onImageLoad?: (productId: ProductId, img: HTMLImageElement) => void;
 }
 
@@ -203,12 +200,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   lang,
   t,
   products,
-  localOverrides,
   initialPreset,
   presetVersion,
   onBackHome,
   onOpenDetail,
-  onOpenManager,
   onImageLoad,
 }) => {
   const [showFilters, setShowFilters] = useState(true);
@@ -413,13 +408,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     : t.shopPage.allProductsTitle;
 
   const getProductVariantImage = (
-    product: ProductItem,
+    _product: ProductItem,
     variant: ProductVariant,
-    originalIndex: number
+    _originalIndex: number
   ) => {
-    if (originalIndex === 0 && localOverrides[product.file]) {
-      return localOverrides[product.file];
-    }
     return variant.imageUrl || '';
   };
 
@@ -820,14 +812,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenManager}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#0d0d0d] text-white border border-[#0d0d0d] hover:border-[#f97316] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <ImagePlus className="w-3.5 h-3.5 text-[#f97316]" />
-              {t.shopPage.manageImagesBtn}
-            </button>
 
             <button
               type="button"
