@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peek Me Apparel — Custom Apparel, Merchandise & Panduan Kain</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0d0d0d',
+              dark: '#171717',
+              gray9: '#2e2e2e',
+              gray6: '#525252',
+              gray5: '#737373',
+              gray3: '#d4d4d4',
+              gray1: '#f2f2f2',
+              off: '#f8f8f8',
+              orange: '#f97316',
+              orangeDark: '#ea580c',
+              gold: '#e4cea4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Crisp nav underline with thin orange accent */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background-color: #f97316;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+
+    /* Subtle knit pattern for dark hero backdrop */
+    .hero-knit-bg {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease;
+    }
+    .faq-item.open .faq-content { max-height: 360px; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    /* Range slider styling (monochrome + tiny orange thumb ring) */
+    input[type="range"].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: #d4d4d4;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #0d0d0d;
+      border: 2px solid #f97316;
+      cursor: pointer;
+    }
+    input[type="range"].studio-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #0d0d0d;
+      border: 2px solid #f97316;
+      cursor: pointer;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f2f2f2; }
+    ::-webkit-scrollbar-thumb { background: #a3a3a3; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #525252; }
+
+    /* Touch drag prevention on studio canvas */
+    #studioCanvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-white text-[#0d0d0d] font-sans antialiased selection:bg-[#0d0d0d] selection:text-white">
+
+  <!-- ==================== STICKY HEADER (Knitto Style) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d4d4d4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Left: Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 shrink-0 group focus:outline-none" aria-label="Peek Me Apparel Home">
+        <div class="bg-[#0d0d0d] rounded-lg px-2.5 py-1.5 border border-[#2e2e2e] shadow-sm flex items-center justify-center transition-transform group-hover:scale-[1.02]">
+          <img
+            id="brandLogoImg"
+            src="WhatsApp Image 2026-12-10 at 10.11.53.jpeg"
+            alt="Peek Me Apparel"
+            class="h-9 sm:h-10 w-auto object-contain rounded"
+            onerror="this.style.display='none'; document.getElementById('brandLogoFallback').style.display='block';"
+          />
+          <!-- Fallback SVG Logo Peek Me Apparel -->
+          <svg id="brandLogoFallback" style="display:none;" viewBox="0 0 260 116" class="h-9 sm:h-10 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peek Me Apparel Logo">
+            <rect width="260" height="116" fill="#0d0d0d"/>
+            <path d="M122 25 C122 9, 146 9, 146 23 C146 31, 134 34, 131 41 C130 43, 130 45, 130 46" fill="none" stroke="#e4cea4" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M130 46 C100 54, 48 64, 24 72 C19 74, 19 78, 22 80" fill="none" stroke="#e4cea4" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M130 46 C160 54, 212 64, 236 72 C241 74, 241 78, 238 80" fill="none" stroke="#e4cea4" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="130" y="88" text-anchor="middle" fill="#e4cea4" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="600" letter-spacing="0.5">Peek Me</text>
+            <g>
+              <path d="M77 75 C80.5 71, 86.5 71, 90 75 C86.5 78.5, 80.5 78.5, 77 75 Z" fill="#171717"/>
+              <path d="M78 75 C81 72, 86 72, 89 75 C86 77.6, 81 77.6, 78 75 Z" fill="#e4cea4"/>
+              <circle cx="83.5" cy="75" r="2.2" fill="#0d0d0d"/>
+              <circle cx="84.2" cy="74.3" r="0.7" fill="#ffffff"/>
+              <path d="M107 75 C110.5 71, 116.5 71, 120 75 C116.5 78.5, 110.5 78.5, 107 75 Z" fill="#171717"/>
+              <path d="M108 75 C111 72, 116 72, 119 75 C116 77.6, 111 77.6, 108 75 Z" fill="#e4cea4"/>
+              <circle cx="113.5" cy="75" r="2.2" fill="#0d0d0d"/>
+              <circle cx="114.2" cy="74.3" r="0.7" fill="#ffffff"/>
+            </g>
+            <text x="130" y="106" text-anchor="middle" fill="#e4cea4" font-family="'Playfair Display', Georgia, serif" font-size="13" font-weight="500" letter-spacing="6.5">APPAREL</text>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Center Nav (Strictly NO ARTIKEL & NO KARIR) -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-bold tracking-[0.12em] uppercase text-[#2e2e2e]" aria-label="Navigasi Utama">
+        <a href="#home" class="nav-link active hover:text-[#0d0d0d] transition-colors">HOME</a>
+        <a href="#tentang" class="nav-link hover:text-[#0d0d0d] transition-colors">TENTANG KAMI</a>
+        <a href="#belanja" class="nav-link hover:text-[#0d0d0d] transition-colors">BELANJA</a>
+        <a href="#panduan" class="nav-link hover:text-[#0d0d0d] transition-colors">PANDUAN</a>
+        <a href="#faq" class="nav-link hover:text-[#0d0d0d] transition-colors">FAQ</a>
+        <a href="#kontak" class="nav-link hover:text-[#0d0d0d] transition-colors">KONTAK KAMI</a>
+      </nav>
+
+      <!-- Right Utility Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden sm:inline-block text-xs font-bold tracking-widest text-[#2e2e2e] px-2 py-1 border border-[#d4d4d4] rounded bg-[#f8f8f8]">ID</span>
+
+        <!-- Search Modal Trigger -->
+        <button id="openSearchBtn" type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0d0d0d] text-white flex items-center justify-center border border-transparent hover:border-[#f97316] transition-all" aria-label="Cari produk, bahan, atau warna">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <!-- Cart Drawer Trigger -->
+        <button id="openCartBtn" type="button" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0d0d0d] text-white flex items-center justify-center border border-transparent hover:border-[#f97316] transition-all" aria-label="Buka keranjang pesanan">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 7h12l1 12H5L6 7z" stroke-linejoin="round"></path>
+            <path d="M9 7V5a3 3 0 016 0v2" stroke-linecap="round"></path>
+          </svg>
+          <span id="cartBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0d0d0d] text-white text-[10px] font-bold flex items-center justify-center border border-[#f97316]">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" class="lg:hidden w-9 h-9 rounded-lg border border-[#d4d4d4] bg-[#f8f8f8] text-[#0d0d0d] flex items-center justify-center" aria-label="Buka menu navigasi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#f8f8f8] border-t border-[#d4d4d4] px-4 py-4 space-y-2">
+      <a href="#home" class="mobile-nav-link block py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#0d0d0d] border-b border-[#d4d4d4]/70">HOME</a>
+      <a href="#tentang" class="mobile-nav-link block py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#0d0d0d] border-b border-[#d4d4d4]/70">TENTANG KAMI</a>
+      <a href="#belanja" class="mobile-nav-link block py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#0d0d0d] border-b border-[#d4d4d4]/70">BELANJA</a>
+      <a href="#panduan" class="mobile-nav-link block py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#0d0d0d] border-b border-[#d4d4d4]/70">PANDUAN</a>
+      <a href="#faq" class="mobile-nav-link block py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#0d0d0d] border-b border-[#d4d4d4]/70">FAQ</a>
+      <a href="#kontak" class="mobile-nav-link block py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#0d0d0d]">KONTAK KAMI</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO CAROUSEL (3 Slides) ==================== -->
+  <section id="home" class="relative bg-[#0d0d0d] text-white overflow-hidden">
+    <div class="absolute inset-0 hero-knit-bg pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(82,82,82,0.38),_transparent_62%)] pointer-events-none"></div>
+
+    <div id="heroStage" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Text -->
+        <div class="lg:col-span-6">
+          <div id="heroIndicators" class="flex items-center gap-2 mb-6" role="tablist" aria-label="Indikator Slide Hero"></div>
+          <div class="min-h-[210px] sm:min-h-[235px] flex flex-col justify-center">
+            <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#d4d4d4] flex items-center gap-2.5 mb-4">
+              <span class="inline-block w-[3px] h-4 bg-[#f97316]"></span>
+              <span id="heroKicker">EDUKASI KAIN & CUSTOM APPAREL</span>
+            </p>
+            <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.16] tracking-tight mb-4">
+              Custom Apparel Berbasis Edukasi Kain — Dari Roll Hingga Siap Pakai
+            </h1>
+            <p id="heroSubtitle" class="text-sm sm:text-base text-[#d4d4d4] leading-relaxed max-w-xl mb-8">
+              Pahami karakter Cotton Combed 20s, 24s, & 30s serta hasil sablon DTF printing sebelum memproduksi merchandise brand kamu.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <a id="heroPrimaryCta" href="#custom" class="inline-flex items-center justify-center px-6 py-3 bg-white text-[#0d0d0d] text-xs sm:text-sm font-bold uppercase tracking-wider border border-white hover:border-[#f97316] hover:bg-[#f2f2f2] transition-all">
+              Buka Studio Custom
+            </a>
+            <a href="#belanja" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#d4d4d4] hover:text-white border-b border-transparent hover:border-[#f97316] pb-1 transition-all">
+              Lihat 7 Katalog Produk <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Live Texture Canvas Loupe -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[440px]">
+            <div class="aspect-[4/3] bg-[#171717] border border-[#2e2e2e] overflow-hidden shadow-2xl relative">
+              <canvas id="heroTextureCanvas" width="520" height="390" class="w-full h-full block object-cover"></canvas>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#0d0d0d]/85 backdrop-blur-sm border border-[#2e2e2e] border-l-2 border-l-[#f97316] px-4 py-2.5">
+                <span id="heroVisualBadge" class="text-[11px] font-bold uppercase tracking-[0.14em] text-white">COTTON COMBED 24s • ±175 GSM</span>
+                <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prev / Next Arrows -->
+    <button id="heroPrev" type="button" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-white/40 bg-black/40 text-white hover:border-[#f97316] flex items-center justify-center transition-all" aria-label="Slide sebelumnya">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="heroNext" type="button" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-white/40 bg-black/40 text-white hover:border-[#f97316] flex items-center justify-center transition-all" aria-label="Slide berikutnya">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <!-- ==================== HIGHLIGHT STRIP ==================== -->
+  <div class="bg-[#f8f8f8] border-b border-[#d4d4d4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-semibold text-[#2e2e2e]">
+      <div class="flex items-center gap-2.5"><span class="w-[3px] h-4 bg-[#f97316] shrink-0"></span><span>Min. Order 12 pcs (Custom)</span></div>
+      <div class="flex items-center gap-2.5"><span class="w-[3px] h-4 bg-[#f97316] shrink-0"></span><span>Mulai 1 pcs (Corporate / Sample)</span></div>
+      <div class="flex items-center gap-2.5"><span class="w-[3px] h-4 bg-[#f97316] shrink-0"></span><span>Sourcing Kain → Jahit Konveksi → DTF</span></div>
+      <div class="flex items-center gap-2.5"><span class="w-[3px] h-4 bg-[#f97316] shrink-0"></span><span>Konsultasi Warna & Ketebalan Gratis</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== KATALOG PRODUK & PORTOFOLIO (7 Item) ==================== -->
+  <section id="belanja" class="bg-white py-16 sm:py-24 border-b border-[#d4d4d4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#525252] flex items-center gap-2.5 mb-2.5">
+            <span class="w-[3px] h-4 bg-[#f97316] inline-block"></span>
+            <span>ETALASE & PORTOFOLIO</span>
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d0d0d]">Katalog Produk Custom (7 Item)</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="openAssetManagerBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#0d0d0d] text-white border border-[#0d0d0d] hover:border-[#f97316] transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4-4 4 4 4-4 4 4M4 20h16M12 4v8m0-8l-3 3m3-3l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Kelola Foto Lokal (Preview)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="catalogFilters" class="flex flex-wrap gap-2 border-b border-[#d4d4d4] pb-3 mb-8"></div>
+
+      <!-- 7 Product Cards -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STUDIO CUSTOM MANDIRI (REALISTIC CANVAS ENGINE) ==================== -->
+  <section id="custom" class="bg-[#f2f2f2] py-16 sm:py-24 border-b border-[#d4d4d4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#525252] flex items-center gap-2.5 mb-2.5">
+            <span class="w-[3px] h-4 bg-[#f97316] inline-block"></span>
+            <span>STUDIO CUSTOM MANDIRI</span>
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d0d0d]">Simulasi Mockup Kain Realistis & Upload Desain</h2>
+          <p class="text-sm text-[#525252] mt-1">Tekstur serat kain nyata (20s/24s/30s, pique, fleece, taslan, twill, kanvas) dengan drag-and-drop desain.</p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="inline-flex border border-[#d4d4d4] bg-white p-1 self-start">
+          <button type="button" data-mode="textured" class="studio-mode-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-[#0d0d0d] text-white transition-colors">Mockup Kain Bertekstur</button>
+          <button type="button" data-mode="photo" class="studio-mode-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#525252] hover:text-[#0d0d0d] transition-colors">Foto Produk Referensi</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT: High-Res Interactive Canvas Stage -->
+        <div class="lg:col-span-6 lg:sticky lg:top-24">
+          <div class="bg-white border border-[#d4d4d4] p-4 sm:p-6 shadow-sm">
+            <!-- Top Stage Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div id="studioSummaryPill" class="text-[11px] font-bold bg-[#0d0d0d] text-white px-3 py-1.5 border-l-2 border-l-[#f97316]">
+                T-Shirt • Cotton Combed 24s • Jet Black
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+                <span class="text-[#737373] mr-1">Latar:</span>
+                <button type="button" data-bg="light" class="bg-btn px-2 py-1 border border-[#0d0d0d] bg-white text-[#0d0d0d]">Terang</button>
+                <button type="button" data-bg="studio" class="bg-btn px-2 py-1 border border-[#d4d4d4] bg-[#e5e5e5] text-[#2e2e2e]">Abu</button>
+                <button type="button" data-bg="dark" class="bg-btn px-2 py-1 border border-[#d4d4d4] bg-[#171717] text-white">Gelap</button>
+              </div>
+            </div>
+
+            <!-- Canvas Wrapper -->
+            <div class="relative w-full aspect-[720/820] bg-[#f8f8f8] border border-[#d4d4d4] overflow-hidden select-none">
+              <canvas id="studioCanvas" width="720" height="820" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+              <div class="pointer-events-none absolute bottom-3 left-3 bg-[#0d0d0d]/75 text-white text-[10px] font-medium px-2.5 py-1 rounded">
+                Tip: Seret (drag) desain/teks langsung di atas mockup
+              </div>
+            </div>
+
+            <!-- Bottom Export Bar -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button id="downloadMockupBtn" type="button" class="py-2.5 px-3 text-[11px] font-bold uppercase tracking-wider bg-white border border-[#0d0d0d] text-[#0d0d0d] hover:bg-[#f2f2f2] transition-colors">
+                Download PNG
+              </button>
+              <button id="copyMockupBtn" type="button" class="py-2.5 px-3 text-[11px] font-bold uppercase tracking-wider bg-white border border-[#d4d4d4] text-[#2e2e2e] hover:border-[#0d0d0d] transition-colors">
+                Salin Gambar
+              </button>
+              <button id="shareMobileBtn" type="button" class="py-2.5 px-3 text-[11px] font-bold uppercase tracking-wider bg-white border border-[#d4d4d4] text-[#2e2e2e] hover:border-[#f97316] transition-colors">
+                Share File ke WA
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Control Panels -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Panel 1: Produk, Kain & Warna -->
+          <div class="bg-white border border-[#d4d4d4] p-5 sm:p-6 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[#0d0d0d] flex items-center gap-2 border-b border-[#f2f2f2] pb-2.5">
+              <span class="w-1.5 h-3.5 bg-[#f97316]"></span> 1. Produk, Bahan & Warna
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="studioProduct" class="block text-xs font-semibold text-[#525252] mb-1.5">Pilih Produk</label>
+                <select id="studioProduct" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2.5 text-sm font-semibold text-[#0d0d0d] focus:outline-none focus:border-[#f97316]">
+                  <option value="tshirt">T-Shirt Basic Custom</option>
+                  <option value="polo">Polo Shirt Corporate</option>
+                  <option value="hoodie">Hoodie Fleece Custom</option>
+                  <option value="jacket">Jaket Outdoor / Windbreaker</option>
+                  <option value="cap">Caps & Hat (Topi Custom)</option>
+                  <option value="apron">Apron Barista / Kitchen</option>
+                  <option value="totebag">Tote Bag Kanvas Custom</option>
+                </select>
+              </div>
+              <div id="tshirtWeightWrap">
+                <label class="block text-xs font-semibold text-[#525252] mb-1.5">Ketebalan Cotton Combed</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" data-weight="20s" class="weight-btn py-2 text-xs font-bold border border-[#d4d4d4] bg-[#f8f8f8] text-[#2e2e2e]">20s</button>
+                  <button type="button" data-weight="24s" class="weight-btn py-2 text-xs font-bold border border-[#0d0d0d] bg-[#0d0d0d] text-white">24s</button>
+                  <button type="button" data-weight="30s" class="weight-btn py-2 text-xs font-bold border border-[#d4d4d4] bg-[#f8f8f8] text-[#2e2e2e]">30s</button>
+                </div>
+              </div>
+              <div id="capVisorWrap" class="hidden">
+                <label for="capVisorColor" class="block text-xs font-semibold text-[#525252] mb-1.5">Warna Visor (Two-Tone Topi)</label>
+                <select id="capVisorColor" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2.5 text-xs font-semibold text-[#0d0d0d] focus:outline-none focus:border-[#f97316]">
+                  <option value="#5c1e26">Maroon / Burgundy</option>
+                  <option value="#0d0d0d">Jet Black</option>
+                  <option value="#1e293b">Navy</option>
+                  <option value="#d6c7b2">Cream</option>
+                  <option value="match">Sama dengan Crown</option>
+                </select>
+              </div>
+              <div id="toteStrapWrap" class="hidden">
+                <label for="toteStrapColor" class="block text-xs font-semibold text-[#525252] mb-1.5">Warna Tali Webbing Tote Bag</label>
+                <select id="toteStrapColor" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2.5 text-xs font-semibold text-[#0d0d0d] focus:outline-none focus:border-[#f97316]">
+                  <option value="#1d4ed8">Biru Cobalt</option>
+                  <option value="#0d0d0d">Jet Black</option>
+                  <option value="#5c1e26">Maroon</option>
+                  <option value="match">Sama dengan Badan Tas</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-[#525252]">Warna Kain:</span>
+                <span id="studioColorName" class="text-xs font-bold text-[#0d0d0d]">Jet Black (#171717)</span>
+              </div>
+              <div id="studioMiniSwatches" class="grid grid-cols-10 gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Upload Desain & Penempatan -->
+          <div class="bg-white border border-[#d4d4d4] p-5 sm:p-6 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[#0d0d0d] flex items-center gap-2 border-b border-[#f2f2f2] pb-2.5">
+              <span class="w-1.5 h-3.5 bg-[#f97316]"></span> 2. Upload Desain & Penempatan
+            </h3>
+
+            <!-- Dropzone -->
+            <label id="designDropzone" class="block border-2 border-dashed border-[#d4d4d4] hover:border-[#f97316] bg-[#f8f8f8] p-4 text-center cursor-pointer transition-colors">
+              <input id="designFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+              <p class="text-xs font-bold text-[#0d0d0d]">Klik atau Seret File Desain ke Sini</p>
+              <p class="text-[11px] text-[#737373] mt-0.5">PNG transparan, JPG, WEBP, SVG (Maks. 10 MB)</p>
+            </label>
+            <div id="uploadedFileInfo" class="hidden flex items-center justify-between bg-[#f2f2f2] px-3 py-2 text-xs border-l-2 border-l-[#f97316]">
+              <span id="uploadedFileName" class="font-semibold text-[#0d0d0d] truncate pr-3"></span>
+              <button id="removeDesignBtn" type="button" class="text-[#ea580c] font-bold hover:underline shrink-0">Hapus</button>
+            </div>
+
+            <!-- Print Area -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="printArea" class="block text-xs font-semibold text-[#525252] mb-1">Area Cetak</label>
+                <select id="printArea" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2 text-xs font-semibold text-[#0d0d0d] focus:outline-none focus:border-[#f97316]"></select>
+              </div>
+              <div>
+                <label for="quickText" class="block text-xs font-semibold text-[#525252] mb-1">Teks Cepat (Opsional)</label>
+                <div class="flex gap-1.5">
+                  <input id="quickText" type="text" maxlength="20" placeholder="PEEK ME" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2 text-xs text-[#0d0d0d] focus:outline-none focus:border-[#f97316]" />
+                  <input id="quickTextColor" type="color" value="#ffffff" class="w-9 h-[34px] border border-[#d4d4d4] cursor-pointer bg-white p-0.5" title="Warna teks" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Transform Sliders -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 pt-1">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-[#525252] mb-1"><span>Ukuran</span><span id="valScale">100%</span></div>
+                <input id="ctrlScale" type="range" min="25" max="220" value="100" class="studio-range w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-[#525252] mb-1"><span>Posisi X</span><span id="valX">0</span></div>
+                <input id="ctrlX" type="range" min="-160" max="160" value="0" class="studio-range w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-[#525252] mb-1"><span>Posisi Y</span><span id="valY">0</span></div>
+                <input id="ctrlY" type="range" min="-180" max="180" value="0" class="studio-range w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-[#525252] mb-1"><span>Rotasi</span><span id="valRot">0°</span></div>
+                <input id="ctrlRot" type="range" min="-180" max="180" value="0" class="studio-range w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-[#525252] mb-1"><span>Opasitas</span><span id="valOpacity">95%</span></div>
+                <input id="ctrlOpacity" type="range" min="20" max="100" value="95" class="studio-range w-full" />
+              </div>
+              <div class="flex items-end">
+                <button id="resetTransformBtn" type="button" class="w-full py-1.5 text-[11px] font-semibold border border-[#d4d4d4] hover:border-[#0d0d0d] bg-[#f8f8f8] text-[#2e2e2e]">Reset Posisi</button>
+              </div>
+            </div>
+
+            <!-- Realism Toggles -->
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 border-t border-[#f2f2f2] text-xs text-[#2e2e2e]">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="chkBlendFabric" type="checkbox" checked class="accent-[#0d0d0d]" />
+                <span>Efek Sablon Menyatu Kain</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="chkRemoveWhite" type="checkbox" class="accent-[#0d0d0d]" />
+                <span>Hapus Latar Putih (Multiply)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="chkShowGuide" type="checkbox" checked class="accent-[#f97316]" />
+                <span>Garis Area Cetak</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel 3: Form Pemesanan & Kirim WA -->
+          <div class="bg-white border border-[#d4d4d4] p-5 sm:p-6 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-[#0d0d0d] flex items-center gap-2 border-b border-[#f2f2f2] pb-2.5">
+              <span class="w-1.5 h-3.5 bg-[#f97316]"></span> 3. Spesifikasi Order & WhatsApp
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="orderName" class="block text-xs font-semibold text-[#525252] mb-1">Nama Pemesan / Brand</label>
+                <input id="orderName" type="text" placeholder="Contoh: Raka / Komunitas Bandung" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2 text-xs focus:outline-none focus:border-[#f97316]" />
+              </div>
+              <div>
+                <label for="orderQty" class="block text-xs font-semibold text-[#525252] mb-1">Jumlah Order (pcs)</label>
+                <input id="orderQty" type="number" min="1" value="12" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#f97316]" />
+              </div>
+              <div>
+                <label for="orderFinishing" class="block text-xs font-semibold text-[#525252] mb-1">Jenis Sablon / Finishing</label>
+                <select id="orderFinishing" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#f97316]">
+                  <option value="DTF Printing">DTF Printing</option>
+                  <option value="Bordir Komputer">Bordir Komputer</option>
+                  <option value="Rubber Patch">Rubber Patch</option>
+                  <option value="Polos (Tanpa Cetak)">Polos (Tanpa Cetak)</option>
+                </select>
+              </div>
+              <div>
+                <label for="orderNotes" class="block text-xs font-semibold text-[#525252] mb-1">Catatan Ukuran / Deadline</label>
+                <input id="orderNotes" type="text" placeholder="S:2 M:5 L:5, butuh 10 hari" class="w-full bg-[#f8f8f8] border border-[#d4d4d4] px-3 py-2 text-xs focus:outline-none focus:border-[#f97316]" />
+              </div>
+            </div>
+            <p id="qtyNotice" class="text-[11px] text-[#525252] bg-[#f8f8f8] border-l-2 border-l-[#f97316] px-3 py-2">
+              12 pcs termasuk <strong>Produksi Custom Standar</strong> (min. 12 pcs).
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button id="addToCartBtn" type="button" class="flex-1 py-3 px-4 bg-[#f2f2f2] text-[#0d0d0d] text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] hover:bg-[#e5e5e5] transition-colors">
+                Tambah ke Keranjang
+              </button>
+              <button id="openWaModalBtn" type="button" class="flex-1 py-3 px-4 bg-[#0d0d0d] text-white text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] hover:border-[#f97316] transition-colors">
+                Kirim Pesanan ke WhatsApp →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PUSAT EDUKASI KAIN (20s / 24s / 30s) ==================== -->
+  <section id="panduan" class="bg-white py-16 sm:py-24 border-b border-[#d4d4d4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#525252] flex items-center gap-2.5 mb-2.5">
+          <span class="w-[3px] h-4 bg-[#f97316] inline-block"></span>
+          <span>PUSAT EDUKASI KAIN</span>
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d0d0d] mb-2">Perbandingan Ketebalan Cotton Combed: 20s / 24s / 30s</h2>
+        <p class="text-sm text-[#525252] max-w-2xl">Pilih tab ketebalan untuk melihat tekstur makro rajutan single jersey, gramasi GSM, dan rekomendasi penggunaan.</p>
+      </div>
+
+      <!-- Thickness Interactive Tabs -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
+        <div class="lg:col-span-5 bg-[#171717] p-5 border border-[#2e2e2e]">
+          <canvas id="macroWeaveCanvas" width="460" height="300" class="w-full h-auto block border border-[#2e2e2e]"></canvas>
+          <div class="flex items-center justify-between text-xs text-[#d4d4d4] mt-3">
+            <span id="macroLabel" class="font-bold uppercase tracking-wider">ANYAMAN MAKRO: 24s</span>
+            <span class="text-[#f97316] font-mono">100% Cotton Combed</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex gap-2">
+            <button type="button" data-edu="20s" class="edu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#d4d4d4] bg-[#f8f8f8] text-[#2e2e2e]">20s • Tebal</button>
+            <button type="button" data-edu="24s" class="edu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] bg-[#0d0d0d] text-white border-b-2 border-b-[#f97316]">24s • Seimbang</button>
+            <button type="button" data-edu="30s" class="edu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#d4d4d4] bg-[#f8f8f8] text-[#2e2e2e]">30s • Ringan</button>
+          </div>
+
+          <div id="eduDetailCard" class="bg-[#f8f8f8] border border-[#d4d4d4] p-6 space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Matriks Rekomendasi Bahan per Produk -->
+      <div class="mb-16">
+        <h3 class="text-lg font-extrabold text-[#0d0d0d] mb-5 flex items-center gap-2.5">
+          <span class="w-[3px] h-5 bg-[#f97316]"></span>
+          Matriks Rekomendasi Bahan per Produk
+        </h3>
+        <div class="overflow-x-auto border border-[#d4d4d4]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-[#0d0d0d] text-white uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4">Produk</th>
+                <th class="py-3.5 px-4">Rekomendasi Bahan</th>
+                <th class="py-3.5 px-4">Opsi Printing</th>
+                <th class="py-3.5 px-4">Min. Order</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody" class="divide-y divide-[#d4d4d4] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Color Catalog Interaktif (20 Warna) -->
+      <div id="color-catalog">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#0d0d0d] flex items-center gap-2.5">
+              <span class="w-[3px] h-5 bg-[#f97316]"></span>
+              Color Catalog Interaktif (20 Warna Kurasi)
+            </h3>
+          </div>
+          <div id="colorFilterBtns" class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="swatchGrid" class="lg:col-span-8 grid grid-cols-4 sm:grid-cols-5 gap-3"></div>
+          <div class="lg:col-span-4 bg-[#f8f8f8] border border-[#d4d4d4] p-5">
+            <div id="activeColorBox" class="w-full h-28 border border-[#d4d4d4] mb-4" style="background:#171717;"></div>
+            <p id="activeColorTone" class="text-[10px] font-bold uppercase tracking-widest text-[#737373]">Netral</p>
+            <div class="flex items-center justify-between mb-4">
+              <h4 id="activeColorTitle" class="text-lg font-extrabold text-[#0d0d0d]">Jet Black</h4>
+              <span id="activeColorHex" class="font-mono text-xs font-bold px-2 py-1 bg-white border border-[#d4d4d4]">#171717</span>
+            </div>
+            <button id="tryColorStudioBtn" type="button" class="w-full py-2.5 bg-[#0d0d0d] text-white text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] hover:border-[#f97316] transition-colors">
+              Coba di Studio Custom →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TENTANG KAMI ==================== -->
+  <section id="tentang" class="bg-[#0d0d0d] text-white py-16 sm:py-20 border-b border-[#2e2e2e]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6">
+        <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#a3a3a3] flex items-center gap-2.5 mb-3">
+          <span class="w-[3px] h-4 bg-[#f97316] inline-block"></span>
+          <span>TENTANG KAMI</span>
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-4">
+          Partner Produksi End-to-End yang Mengedukasi Customer.
+        </h2>
+        <p class="text-sm sm:text-base text-[#d4d4d4] leading-relaxed">
+          Peek Me Apparel (<span class="text-white font-semibold">@peekmeapparel</span>) hadir tidak sekadar sebagai tempat bikin merchandise, tetapi sebagai informan terpercaya. Mulai dari edukasi gramasi kain 20s/24s/30s, pemilihan warna di color catalog, jahit konveksi rapi, hingga aplikasi sablon DTF & bordir komputer presisi.
+        </p>
+      </div>
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+        <div class="bg-[#171717] border border-[#2e2e2e] border-t-2 border-t-[#f97316] p-5">
+          <p class="text-2xl font-extrabold text-white">7+</p>
+          <p class="text-xs text-[#a3a3a3] mt-1">Kategori Produk Custom</p>
+        </div>
+        <div class="bg-[#171717] border border-[#2e2e2e] border-t-2 border-t-[#f97316] p-5">
+          <p class="text-2xl font-extrabold text-white">20</p>
+          <p class="text-xs text-[#a3a3a3] mt-1">Warna Katalog Kurasi</p>
+        </div>
+        <div class="bg-[#171717] border border-[#2e2e2e] border-t-2 border-t-[#f97316] p-5">
+          <p class="text-2xl font-extrabold text-white">12 Pcs</p>
+          <p class="text-xs text-[#a3a3a3] mt-1">Min. Order Custom</p>
+        </div>
+        <div class="bg-[#171717] border border-[#2e2e2e] border-t-2 border-t-[#f97316] p-5">
+          <p class="text-2xl font-extrabold text-white">1 Pcs</p>
+          <p class="text-xs text-[#a3a3a3] mt-1">Corporate / Sample</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION ==================== -->
+  <section id="faq" class="bg-[#f8f8f8] py-16 sm:py-24 border-b border-[#d4d4d4]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#525252] inline-flex items-center gap-2.5 mb-2">
+          <span class="w-[3px] h-4 bg-[#f97316]"></span>
+          <span>FAQ</span>
+          <span class="w-[3px] h-4 bg-[#f97316]"></span>
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0d0d0d]">Pertanyaan yang Sering Diajukan</h2>
+      </div>
+      <div id="faqList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER & KONTAK ==================== -->
+  <footer id="kontak" class="bg-[#0d0d0d] text-[#d4d4d4] pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#2e2e2e]">
+        <div class="md:col-span-5">
+          <div class="inline-block mb-4 border-t-2 border-t-[#f97316] pt-3">
+            <img src="WhatsApp Image 2026-12-10 at 10.11.53.jpeg" alt="Peek Me Apparel" class="h-11 w-auto rounded" onerror="this.style.display='none'; document.getElementById('footerLogoFallback').style.display='block';" />
+            <span id="footerLogoFallback" style="display:none;" class="font-serif text-2xl font-bold text-[#e4cea4] tracking-wide">Peek Me <span class="block text-[10px] tracking-[0.35em] font-sans uppercase text-[#a3a3a3]">APPAREL</span></span>
+          </div>
+          <p class="text-sm text-[#a3a3a3] max-w-sm leading-relaxed">
+            Custom apparel, merchandise, dan pusat edukasi kain satu pintu. Konsultasikan bahan 20s/24s/30s & desainmu bersama @peekmeapparel.
+          </p>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-white mb-4">Navigasi Cepat</h4>
+          <ul class="space-y-2 text-sm text-[#a3a3a3]">
+            <li><a href="#belanja" class="hover:text-white">Katalog 7 Produk</a></li>
+            <li><a href="#panduan" class="hover:text-white">Panduan Kain 20s/24s/30s</a></li>
+            <li><a href="#color-catalog" class="hover:text-white">Color Catalog</a></li>
+            <li><a href="#custom" class="hover:text-white">Studio Custom Mandiri</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-white mb-4">Kontak Kami</h4>
+          <ul class="space-y-2 text-sm text-[#a3a3a3]">
+            <li>Bandung, Jawa Barat, Indonesia</li>
+            <li>Instagram: <span class="text-white font-semibold">@peekmeapparel</span></li>
+            <li>Jam Layanan: Senin – Sabtu, 09.00 – 17.00 WIB</li>
+          </ul>
+          <a id="footerWaLink" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] text-white text-xs font-bold uppercase tracking-wider border border-[#525252] hover:border-[#f97316] transition-colors">
+            Chat WhatsApp Admin
+          </a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#737373]">
+        <p>&copy; 2026 Peek Me Apparel. All rights reserved.</p>
+        <p>Nomor WA Admin dapat diatur di konstanta JS <code class="text-[#a3a3a3]">WA_NUMBER</code>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a id="floatingWaBtn" href="https://wa.me/6281234567890?text=Halo%20Peek%20Me%20Apparel%2C%20saya%20mau%20konsultasi%20custom%20apparel." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#22c55e] text-white shadow-xl flex items-center justify-center hover:scale-105 transition-transform" aria-label="Konsultasi via WhatsApp">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 005.86 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.43zm-8.46 18.39h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.68.96.98-3.59-.24-.37a9.92 9.92 0 01-1.52-5.3c0-5.48 4.46-9.94 9.94-9.94 2.66 0 5.15 1.03 7.03 2.91a9.88 9.88 0 012.91 7.03c0 5.48-4.46 9.9-9.99 9.9zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- ==================== MODAL: SEARCH ==================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-xl bg-white border border-[#d4d4d4] shadow-2xl">
+      <div class="flex items-center border-b border-[#d4d4d4] px-4 py-3">
+        <svg class="w-4 h-4 text-[#737373] mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5" stroke-linecap="round"></path></svg>
+        <input id="searchInput" type="text" placeholder="Cari produk, bahan (20s, 24s, fleece), atau warna..." class="w-full text-sm focus:outline-none" />
+        <button id="closeSearchBtn" type="button" class="text-xl text-[#737373] hover:text-[#0d0d0d] ml-2">&times;</button>
+      </div>
+      <div id="searchResults" class="max-h-80 overflow-y-auto divide-y divide-[#f2f2f2] p-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DETAIL BAHAN ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white border border-[#d4d4d4] shadow-2xl p-6 relative">
+      <button id="closeDetailBtn" type="button" class="absolute top-4 right-4 text-2xl text-[#737373] hover:text-[#0d0d0d]">&times;</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KELOLA FOTO LOKAL ==================== -->
+  <div id="assetModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white border border-[#d4d4d4] shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#f8f8f8] border-b border-[#d4d4d4] flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#0d0d0d]">Kelola Foto Lokal (Preview)</h3>
+          <p class="text-xs text-[#525252]">Upload foto asli logo + 7 produk untuk mengganti tampilan halaman secara instan.</p>
+        </div>
+        <button id="closeAssetBtn" type="button" class="text-2xl text-[#737373] hover:text-[#0d0d0d]">&times;</button>
+      </div>
+      <div id="assetList" class="p-6 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI KIRIM WA ==================== -->
+  <div id="waModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-white border border-[#d4d4d4] shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#0d0d0d] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider">Konfirmasi Kirim ke WhatsApp</h3>
+          <p class="text-[11px] text-[#a3a3a3]">Tautan wa.me hanya mengisi teks otomatis; lampirkan file mockup PNG saat chat terbuka.</p>
+        </div>
+        <button id="closeWaModalBtn" type="button" class="text-2xl text-[#a3a3a3] hover:text-white">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="bg-[#f8f8f8] border border-[#d4d4d4] p-2 flex justify-center">
+          <img id="waPreviewThumb" alt="Preview Mockup Final" class="max-h-56 w-auto object-contain" />
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#525252] mb-1">Ringkasan Pesan WhatsApp</p>
+          <textarea id="waMessageBox" rows="6" readonly class="w-full bg-[#f8f8f8] border border-[#d4d4d4] p-3 text-xs font-mono text-[#0d0d0d] focus:outline-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="waDownloadPngBtn" type="button" class="py-2.5 text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] bg-white text-[#0d0d0d] hover:bg-[#f2f2f2]">1. Unduh Mockup PNG</button>
+          <button id="waCopyImgBtn" type="button" class="py-2.5 text-xs font-bold uppercase tracking-wider border border-[#d4d4d4] bg-[#f8f8f8] text-[#0d0d0d] hover:border-[#0d0d0d]">2. Salin Gambar / Share</button>
+        </div>
+        <a id="waOpenChatLink" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 bg-[#22c55e] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#16a34a] transition-colors">
+          3. Buka Chat WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER: KERANJANG PESANAN ==================== -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50"></div>
+    <div class="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-[#d4d4d4]">
+      <div class="px-6 py-4 bg-[#f8f8f8] border-b border-[#d4d4d4] flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#0d0d0d]">Keranjang Pesanan</h3>
+          <p class="text-[11px] text-[#525252]">Rekap gabungan untuk dikirim ke WhatsApp</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="text-2xl text-[#525252] hover:text-[#0d0d0d]">&times;</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-[#d4d4d4] bg-[#f8f8f8]">
+        <button id="checkoutCartWaBtn" type="button" class="w-full py-3 bg-[#0d0d0d] text-white text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] hover:border-[#f97316]">
+          Kirim Rekap ke WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#0d0d0d] text-white text-xs font-semibold px-5 py-3 shadow-xl border-l-2 border-l-[#f97316]"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Konfigurasi Nomor WhatsApp Admin (ganti dengan nomor resmi Peek Me Apparel)
+    const WA_NUMBER = '6281234567890';
+
+    // ---------- DATA PRODUK (7 ITEM EXACT FILENAMES) ----------
+    const productsData = [
+      {
+        id: 'jacket',
+        category: 'Jaket & Hoodie',
+        name: 'Jaket Outdoor / Windbreaker',
+        file: 'WhatsApp Image 2026-12-23 at 09.22.48.webp',
+        portfolio: 'YUKK Payment Gateway — Hitam, hoodie, resleting dada ganda, sablon/bordir dada & lengan',
+        material: 'Taslan Milky / Despo Waterproof',
+        printing: 'Sablon DTF / Bordir Komputer',
+        minOrder: '12 pcs custom / 1 pcs corporate',
+        weave: 'nylon',
+        defaultColor: '#171717',
+        areas: ['Dada Kiri Logo', 'Dada Tengah', 'Punggung Belakang', 'Lengan']
+      },
+      {
+        id: 'tshirt',
+        category: 'T-Shirt',
+        name: 'T-Shirt Basic Custom (DTF)',
+        file: 'Gemini_Generated_Image_f8a9cb4b4ad7a280.png',
+        portfolio: 'NewJeans Graphic — Putih bersih',
+        material: 'Cotton Combed 20s / 24s / 30s',
+        printing: 'Sablon DTF',
+        minOrder: '12 pcs custom / 1 pcs sample',
+        weave: 'jersey',
+        defaultColor: '#f8f8f8',
+        areas: ['Dada Tengah', 'Dada Kiri Logo', 'Punggung Belakang']
+      },
+      {
+        id: 'totebag',
+        category: 'Tote Bag',
+        name: 'Tote Bag Kanvas Custom',
+        file: 'WhatsApp Image 2026-12-23 at 09.23.26 (1).webp',
+        portfolio: 'Art Graphic — Badan Cream Kanvas, tali biru cobalt',
+        material: 'Kanvas Marsoto / Twill / Blacu Tebal',
+        printing: 'Sablon DTF',
+        minOrder: '12 pcs custom / 1 pcs sample',
+        weave: 'canvas',
+        defaultColor: '#eae0d5',
+        areas: ['Panel Depan']
+      },
+      {
+        id: 'polo',
+        category: 'Polo Shirt',
+        name: 'Polo Shirt Corporate',
+        file: 'WhatsApp Image 2026-12-23 at 09.12.57.webp',
+        portfolio: 'rumah123 #Pasti Closing! — Hitam, depan-belakang',
+        material: 'Lacoste CVC Pique 20s–24s',
+        printing: 'Bordir Komputer / DTF',
+        minOrder: '12 pcs custom / 1 pcs corporate',
+        weave: 'pique',
+        defaultColor: '#171717',
+        areas: ['Dada Kiri Logo', 'Dada Tengah', 'Punggung Belakang']
+      },
+      {
+        id: 'hoodie',
+        category: 'Jaket & Hoodie',
+        name: 'Hoodie Fleece Custom',
+        file: 'Burgundy Hoodie with Subtle Emblem (1).webp',
+        portfolio: 'Emblem RD — Burgundy/Maroon, kantong kanguru, tali berujung metal',
+        material: 'Cotton Combed Fleece 280–330 gsm',
+        printing: 'Bordir Komputer / DTF',
+        minOrder: '12 pcs custom / 1 pcs sample',
+        weave: 'fleece',
+        defaultColor: '#5c1e26',
+        areas: ['Dada Kiri Logo', 'Dada Tengah', 'Punggung Belakang']
+      },
+      {
+        id: 'cap',
+        category: 'Caps & Hat',
+        name: 'Caps & Hat (Topi Custom)',
+        file: 'Gemini_Generated_Image_cd6a6a855fa4b16f.png',
+        portfolio: 'Tani Murni Indonesia x Takii Seed — Navy & Maroon two-tone, patch timbul',
+        material: 'Twill Katun / Raffel Suede / Drill',
+        printing: 'Rubber Patch / Bordir 3D',
+        minOrder: '12 pcs custom / 1 pcs sample',
+        weave: 'twill',
+        defaultColor: '#1e293b',
+        areas: ['Panel Depan']
+      },
+      {
+        id: 'apron',
+        category: 'Apron',
+        name: 'Apron Barista / Kitchen',
+        file: 'T-SHIRT (9).webp',
+        portfolio: 'Bakmi Tjo Kin — Hitam, strap adjustable buckle, 2 kantong depan',
+        material: 'American Drill / Japan Drill / Kanvas',
+        printing: 'Bordir Komputer / DTF',
+        minOrder: '12 pcs custom / 1 pcs sample',
+        weave: 'twill',
+        defaultColor: '#171717',
+        areas: ['Dada Tengah', 'Panel Depan']
+      }
+    ];
+
+    // 20 Curated Real Apparel Colors
+    const colorsData = [
+      { name: 'Jet Black', hex: '#171717', tone: 'Netral' },
+      { name: 'Broken White', hex: '#f8f8f8', tone: 'Netral' },
+      { name: 'Off-White', hex: '#f2f0ea', tone: 'Netral' },
+      { name: 'Charcoal', hex: '#2e2e2e', tone: 'Netral' },
+      { name: 'Heather Gray', hex: '#a3a3a3', tone: 'Netral' },
+      { name: 'Taupe', hex: '#9e9284', tone: 'Muted' },
+      { name: 'Sage Green', hex: '#8a9a86', tone: 'Muted' },
+      { name: 'Jade Green', hex: '#4f7a6a', tone: 'Muted' },
+      { name: 'Army', hex: '#4d533c', tone: 'Muted' },
+      { name: 'Lagoon Blue', hex: '#35687a', tone: 'Muted' },
+      { name: 'Navy', hex: '#1e293b', tone: 'Bold' },
+      { name: 'Royal Blue', hex: '#1d4ed8', tone: 'Bold' },
+      { name: 'Maroon / Burgundy', hex: '#5c1e26', tone: 'Bold' },
+      { name: 'Dusty Pink', hex: '#c8a2a8', tone: 'Muted' },
+      { name: 'Rose Quartz', hex: '#d8bcc0', tone: 'Muted' },
+      { name: 'Mauve', hex: '#8e6d77', tone: 'Muted' },
+      { name: 'Mustard', hex: '#c4912a', tone: 'Bold' },
+      { name: 'Terracotta', hex: '#c25e2e', tone: 'Bold' },
+      { name: 'Cream Canvas', hex: '#eae0d5', tone: 'Netral' },
+      { name: 'Espresso', hex: '#3d2c24', tone: 'Netral' }
+    ];
+
+    const heroSlides = [
+      {
+        kicker: 'EDUKASI KAIN & CUSTOM APPAREL',
+        title: 'Custom Apparel Berbasis Edukasi Kain — Dari Roll Hingga Siap Pakai',
+        subtitle: 'Pahami karakter Cotton Combed 20s, 24s, & 30s serta hasil sablon DTF printing sebelum memproduksi merchandise brand kamu.',
+        ctaText: 'Buka Studio Custom',
+        ctaHref: '#custom',
+        badge: 'COTTON COMBED 24s • ±175 GSM',
+        weave: 'jersey',
+        color: '#2e2e2e',
+        weight: '24s'
+      },
+      {
+        kicker: 'KOLEKSI LENGKAP',
+        title: 'Koleksi Lengkap untuk Brand, Komunitas & Korporasi',
+        subtitle: 'Dari Jaket Outdoor, Polo Shirt, Hoodie Fleece, Caps, Apron Barista hingga Tote Bag Kanvas dengan standar konveksi rapi.',
+        ctaText: 'Lihat 7 Katalog Produk',
+        ctaHref: '#belanja',
+        badge: 'FLEECE • PIQUE • TASLAN • DRILL',
+        weave: 'fleece',
+        color: '#1e293b',
+        weight: '20s'
+      },
+      {
+        kicker: 'STUDIO CUSTOM INTERAKTIF',
+        title: 'Simulasi Warna, Tekstur Kain & Upload Desain Langsung',
+        subtitle: 'Coba desain logomu di atas mockup bertekstur realistis, unduh PNG resolusi tinggi, dan kirim pesanan ke WhatsApp dengan mudah.',
+        ctaText: 'Mulai Simulasi',
+        ctaHref: '#custom',
+        badge: 'DRAG & DROP • EXPORT PNG',
+        weave: 'twill',
+        color: '#171717',
+        weight: '24s'
+      }
+    ];
+
+    const eduSpecs = {
+      '20s': { gsm: '±190–200 gsm', thickness: 92, cool: 62, title: 'Cotton Combed 20s — Tebal & Kokoh', desc: 'Benang paling tebal di kelas combed. Jatuh lebih berstruktur, tidak menerawang, dan awet dipakai bertahun-tahun.', rec: 'Streetwear, kaos oversize, merchandise brand distro & koleksi edisi terbatas.' },
+      '24s': { gsm: '±170–185 gsm', thickness: 72, cool: 80, title: 'Cotton Combed 24s — Paling Seimbang', desc: 'Titik tengah ideal antara ketebalan dan kesejukan. Nyaman untuk aktivitas indoor maupun outdoor dan sangat pas untuk sablon DTF.', rec: 'Kaos komunitas, seragam event, brand lokal harian, dan kebutuhan korporasi.' },
+      '30s': { gsm: '±140–160 gsm', thickness: 48, cool: 96, title: 'Cotton Combed 30s — Halus & Adem', desc: 'Rajutan paling ringan dan breathable. Menyerap keringat dengan cepat serta sangat lembut di kulit.', rec: 'Harian santai, cuaca panas tropis, event outdoor, dan kaos promosi massal.' }
+    };
+
+    const faqData = [
+      { q: 'Berapa minimum order di Peek Me Apparel?', a: 'Untuk produksi custom reguler, minimal order adalah 12 pcs. Khusus kebutuhan corporate atau pembuatan sample, tersedia mulai dari 1 pcs.' },
+      { q: 'Apa bedanya Cotton Combed 20s, 24s, dan 30s?', a: 'Semakin kecil angkanya, semakin tebal kainnya. 20s (±190–200 gsm) tebal & berstruktur untuk streetwear/oversize. 24s (±170–185 gsm) paling seimbang & serbaguna. 30s (±140–160 gsm) paling ringan & adem untuk cuaca panas.' },
+      { q: 'Format file desain apa yang terbaik untuk sablon/bordir?', a: 'Gunakan PNG latar belakang transparan, SVG, atau PDF beresolusi tinggi (minimal 300 DPI) agar hasil sablon DTF atau bordir komputer tajam dan presisi.' },
+      { q: 'Bagaimana cara mengirim file desain ke WhatsApp?', a: 'Di Studio Custom, klik "Kirim Pesanan ke WhatsApp". Kamu bisa mengunduh mockup PNG final atau menyalin gambar ke clipboard lalu melampirkannya saat chat WhatsApp terbuka.' },
+      { q: 'Apa perbedaan opsi DTF Printing vs Bordir Komputer?', a: 'DTF Printing cocok untuk gambar full-color detail tinggi pada T-Shirt dan Tote Bag. Bordir Komputer sangat ideal untuk logo pada Polo Shirt, Hoodie, Jaket, Topi, dan Apron.' }
+    ];
+
+    // ---------- STATE ----------
+    const localOverrides = {}; // objectURL overrides from Local Asset Manager
+    let currentHero = 0;
+    let heroTimer = null;
+    let catalogFilter = 'Semua';
+    let colorFilter = 'Semua';
+    let activeColor = colorsData[0];
+    let eduWeight = '24s';
+    let cart = [];
+
+    const studio = {
+      productId: 'tshirt',
+      weight: '24s',
+      color: colorsData[0],
+      mode: 'textured', // 'textured' | 'photo'
+      bg: 'light',
+      area: 'Dada Tengah',
+      designImg: null,
+      designFile: null,
+      designName: '',
+      quickText: '',
+      quickTextColor: '#ffffff',
+      scale: 1,
+      offX: 0,
+      offY: 0,
+      rot: 0,
+      opacity: 0.95,
+      blendFabric: true,
+      removeWhite: false,
+      showGuide: true,
+      visorColor: '#5c1e26',
+      strapColor: '#1d4ed8'
+    };
+
+    // ---------- TEXTURE CACHE ENGINE ----------
+    const textureCache = {};
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => (s = s * 16807 % 2147483647) / 2147483647;
+    }
+
+    function getWeaveTile(type = 'jersey', weight = '24s') {
+      const key = `${type}_${weight}`;
+      if (textureCache[key]) return textureCache[key];
+
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      const rand = seededRand(type.length * 100 + weight.charCodeAt(0));
+
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, size, size);
+
+      if (type === 'jersey') {
+        const step = weight === '20s' ? 8 : weight === '24s' ? 6 : 4;
+        for (let y = 0; y < size; y += step) {
+          for (let x = 0; x < size; x += step) {
+            const lum = 112 + Math.floor(rand() * 32);
+            ctx.strokeStyle = `rgb(${lum},${lum},${lum})`;
+            ctx.lineWidth = weight === '20s' ? 1.7 : weight === '24s' ? 1.3 : 0.9;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + step * 0.5, y + step * 0.85);
+            ctx.lineTo(x + step, y);
+            ctx.stroke();
+          }
+        }
+      } else if (type === 'pique') {
+        for (let y = 0; y < size; y += 8) {
+          for (let x = 0; x < size; x += 8) {
+            ctx.fillStyle = ((x + y) % 16 === 0) ? '#636363' : '#9c9c9c';
+            ctx.beginPath();
+            ctx.arc(x + 4, y + 4, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else if (type === 'fleece') {
+        for (let i = 0; i < 6000; i++) {
+          const x = rand() * size, y = rand() * size;
+          const v = 98 + Math.floor(rand() * 64);
+          ctx.fillStyle = `rgba(${v},${v},${v},0.45)`;
+          ctx.fillRect(x, y, 1 + rand() * 2.4, 1 + rand() * 2.4);
+        }
+      } else if (type === 'nylon') {
+        ctx.lineWidth = 1;
+        for (let i = -size; i < size * 2; i += 3) {
+          const v = 115 + Math.floor(rand() * 30);
+          ctx.strokeStyle = `rgba(${v},${v},${v},0.45)`;
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + size * 0.25, size);
+          ctx.stroke();
+        }
+      } else if (type === 'twill') {
+        for (let i = -size; i < size * 2; i += 4) {
+          ctx.strokeStyle = 'rgba(205,205,205,0.45)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
+          ctx.strokeStyle = 'rgba(70,70,70,0.4)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(i + 2, 0); ctx.lineTo(i + size + 2, size); ctx.stroke();
+        }
+      } else if (type === 'canvas') {
+        for (let y = 0; y < size; y += 5) {
+          const v = 108 + Math.floor(rand() * 40);
+          ctx.fillStyle = `rgba(${v},${v},${v},0.55)`;
+          ctx.fillRect(0, y, size, 2.2);
+        }
+        for (let x = 0; x < size; x += 5) {
+          const v = 108 + Math.floor(rand() * 40);
+          ctx.fillStyle = `rgba(${v},${v},${v},0.45)`;
+          ctx.fillRect(x, 0, 2.2, size);
+        }
+        // Subtle natural cotton flecks
+        for (let i = 0; i < 450; i++) {
+          ctx.fillStyle = `rgba(65,55,45,${0.12 + rand() * 0.2})`;
+          ctx.fillRect(rand() * size, rand() * size, 1.5, 1.5);
+        }
+      }
+      textureCache[key] = c;
+      return c;
+    }
+
+    // ---------- REALISTIC GARMENT MOCKUP RENDERER ----------
+    function buildGarmentPath(ctx, id) {
+      ctx.beginPath();
+      if (id === 'tshirt') {
+        ctx.moveTo(255, 130);
+        ctx.quadraticCurveTo(360, 178, 465, 130);
+        ctx.quadraticCurveTo(525, 152, 608, 212);
+        ctx.lineTo(548, 336);
+        ctx.lineTo(486, 300);
+        ctx.quadraticCurveTo(476, 480, 484, 678);
+        ctx.quadraticCurveTo(360, 694, 236, 678);
+        ctx.quadraticCurveTo(244, 480, 234, 300);
+        ctx.lineTo(172, 336);
+        ctx.lineTo(112, 212);
+        ctx.quadraticCurveTo(195, 152, 255, 130);
+      } else if (id === 'polo') {
+        ctx.moveTo(260, 136);
+        ctx.quadraticCurveTo(360, 152, 460, 136);
+        ctx.quadraticCurveTo(525, 158, 606, 216);
+        ctx.lineTo(552, 336);
+        ctx.lineTo(488, 302);
+        ctx.quadraticCurveTo(478, 480, 486, 678);
+        ctx.quadraticCurveTo(360, 692, 234, 678);
+        ctx.quadraticCurveTo(242, 480, 232, 302);
+        ctx.lineTo(168, 336);
+        ctx.lineTo(114, 216);
+        ctx.quadraticCurveTo(195, 158, 260, 136);
+      } else if (id === 'hoodie') {
+        // Hood + bulky organic sleeves + ribbed waist
+        ctx.moveTo(248, 170);
+        ctx.quadraticCurveTo(255, 76, 360, 74);
+        ctx.quadraticCurveTo(465, 76, 472, 170);
+        ctx.quadraticCurveTo(550, 200, 598, 270);
+        ctx.lineTo(576, 560);
+        ctx.lineTo(516, 562);
+        ctx.lineTo(504, 340);
+        ctx.quadraticCurveTo(486, 500, 494, 676);
+        ctx.quadraticCurveTo(360, 692, 226, 676);
+        ctx.quadraticCurveTo(234, 500, 216, 340);
+        ctx.lineTo(204, 562);
+        ctx.lineTo(144, 560);
+        ctx.lineTo(122, 270);
+        ctx.quadraticCurveTo(170, 200, 248, 170);
+      } else if (id === 'jacket') {
+        ctx.moveTo(255, 165);
+        ctx.quadraticCurveTo(265, 86, 360, 82);
+        ctx.quadraticCurveTo(455, 86, 465, 165);
+        ctx.quadraticCurveTo(548, 198, 596, 268);
+        ctx.lineTo(580, 578);
+        ctx.lineTo(524, 580);
+        ctx.lineTo(506, 340);
+        ctx.lineTo(498, 678);
+        ctx.quadraticCurveTo(360, 692, 222, 678);
+        ctx.lineTo(214, 340);
+        ctx.lineTo(196, 580);
+        ctx.lineTo(140, 578);
+        ctx.lineTo(124, 268);
+        ctx.quadraticCurveTo(172, 198, 255, 165);
+      } else if (id === 'cap') {
+        ctx.moveTo(156, 430);
+        ctx.bezierCurveTo(156, 200, 564, 200, 564, 430);
+        ctx.quadraticCurveTo(360, 462, 156, 430);
+      } else if (id === 'apron') {
+        ctx.moveTo(248, 196);
+        ctx.lineTo(472, 196);
+        ctx.quadraticCurveTo(486, 340, 536, 430);
+        ctx.lineTo(546, 688);
+        ctx.quadraticCurveTo(360, 704, 174, 688);
+        ctx.lineTo(184, 430);
+        ctx.quadraticCurveTo(234, 340, 248, 196);
+      } else if (id === 'totebag') {
+        ctx.moveTo(164, 276);
+        ctx.lineTo(556, 276);
+        ctx.lineTo(532, 676);
+        ctx.quadraticCurveTo(360, 696, 188, 676);
+        ctx.closePath();
+      }
+      ctx.closePath();
+    }
+
+    function getPrintBox(id, area) {
+      if (id === 'cap') return { x: 360, y: 345, w: 190, h: 120 };
+      if (id === 'totebag') return { x: 360, y: 475, w: 230, h: 230 };
+      if (id === 'apron') return { x: 360, y: 335, w: 170, h: 150 };
+      if (area === 'Dada Kiri Logo') return { x: 416, y: 295, w: 92, h: 92 };
+      if (area === 'Lengan') return { x: 545, y: 375, w: 58, h: 120 };
+      if (area === 'Punggung Belakang') return { x: 360, y: 345, w: 220, h: 240 };
+      return { x: 360, y: 335, w: 185, h: 210 };
+    }
+
+    function drawGarmentConstructionDetails(ctx, id, baseHex, visorColor, strapColor) {
+      const isLight = ['#f8f8f8', '#f2f0ea', '#eae0d5', '#d8bcc0'].includes(baseHex.toLowerCase());
+      const stitchColor = isLight ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.18)';
+
+      ctx.save();
+      if (id === 'tshirt') {
+        // Rib collar band
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(258, 132);
+        ctx.quadraticCurveTo(360, 184, 462, 132);
+        ctx.stroke();
+        // Collar inner shadow
+        ctx.strokeStyle = stitchColor;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(254, 146);
+        ctx.quadraticCurveTo(360, 198, 466, 146);
+        ctx.stroke();
+        // Double stitch hem
+        ctx.beginPath();
+        ctx.moveTo(238, 662);
+        ctx.quadraticCurveTo(360, 676, 482, 662);
+        ctx.stroke();
+      } else if (id === 'polo') {
+        // Structured collar
+        ctx.fillStyle = baseHex;
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(260, 136); ctx.lineTo(318, 206); ctx.lineTo(360, 182); ctx.lineTo(402, 206); ctx.lineTo(460, 136);
+        ctx.quadraticCurveTo(360, 152, 260, 136);
+        ctx.fill(); ctx.stroke();
+        // Placket + 2 glossy buttons
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.fillRect(344, 184, 32, 92);
+        ctx.strokeRect(344, 184, 32, 92);
+        [208, 242].forEach(by => {
+          ctx.fillStyle = '#0d0d0d';
+          ctx.beginPath(); ctx.arc(360, by, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.beginPath(); ctx.arc(358, by - 2, 1.8, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (id === 'hoodie') {
+        // Hood inner recess shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.42)';
+        ctx.beginPath();
+        ctx.ellipse(360, 154, 78, 56, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Drawstrings + metal aglets
+        ctx.strokeStyle = '#171717';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(318, 198); ctx.quadraticCurveTo(314, 290, 318, 360); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(402, 198); ctx.quadraticCurveTo(406, 290, 402, 360); ctx.stroke();
+        // Metal aglets & eyelets
+        [318, 402].forEach(ax => {
+          ctx.fillStyle = '#d4d4d4';
+          ctx.beginPath(); ctx.arc(ax, 198, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0d0d0d';
+          ctx.beginPath(); ctx.arc(ax, 198, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#e5e5e5';
+          ctx.fillRect(ax - 2.5, 355, 5, 16);
+        });
+        // Kangaroo pocket
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(278, 488); ctx.lineTo(442, 488); ctx.lineTo(466, 616); ctx.lineTo(254, 616); ctx.closePath();
+        ctx.fillStyle = 'rgba(0,0,0,0.08)';
+        ctx.fill(); ctx.stroke();
+        // Bottom rib
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.fillRect(228, 634, 264, 42);
+      } else if (id === 'jacket') {
+        // Center storm flap & zipper seam
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.fillRect(344, 180, 32, 496);
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(344, 180, 32, 496);
+        // Chest dual vertical zippers
+        [278, 442].forEach(zx => {
+          ctx.strokeStyle = '#0d0d0d';
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(zx, 255); ctx.lineTo(zx, 375); ctx.stroke();
+          ctx.fillStyle = '#a3a3a3';
+          ctx.fillRect(zx - 4, 262, 8, 14);
+        });
+        // Chest panel seam
+        ctx.strokeStyle = stitchColor;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(222, 248); ctx.lineTo(498, 248); ctx.stroke();
+      } else if (id === 'cap') {
+        // 6-panel seams + eyelets + top button
+        ctx.strokeStyle = 'rgba(0,0,0,0.32)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(360, 224); ctx.lineTo(360, 446); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(360, 224); ctx.quadraticCurveTo(255, 310, 232, 438); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(360, 224); ctx.quadraticCurveTo(465, 310, 488, 438); ctx.stroke();
+        // Eyelets
+        [292, 428].forEach(ex => {
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath(); ctx.arc(ex, 294, 5.5, 0, Math.PI * 2); ctx.fill();
+        });
+        // Curved Two-Tone Visor / Brim
+        const vColor = visorColor === 'match' ? baseHex : visorColor;
+        ctx.fillStyle = vColor;
+        ctx.beginPath();
+        ctx.moveTo(156, 430);
+        ctx.quadraticCurveTo(360, 398, 564, 430);
+        ctx.quadraticCurveTo(548, 520, 360, 536);
+        ctx.quadraticCurveTo(172, 520, 156, 430);
+        ctx.fill();
+        // 5 curved brim stitch lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1.4;
+        for (let i = 1; i <= 5; i++) {
+          ctx.beginPath();
+          ctx.moveTo(164 + i * 8, 436 + i * 10);
+          ctx.quadraticCurveTo(360, 412 + i * 16, 556 - i * 8, 436 + i * 10);
+          ctx.stroke();
+        }
+        // Top button
+        ctx.fillStyle = vColor;
+        ctx.beginPath(); ctx.arc(360, 222, 12, 0, Math.PI * 2); ctx.fill();
+      } else if (id === 'apron') {
+        // Adjustable neck strap + buckle
+        ctx.strokeStyle = baseHex;
+        ctx.lineWidth = 24;
+        ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(268, 200); ctx.lineTo(268, 86); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(452, 200); ctx.lineTo(452, 86); ctx.stroke();
+        // Buckle
+        ctx.fillStyle = '#0d0d0d';
+        ctx.strokeStyle = '#737373';
+        ctx.lineWidth = 2;
+        ctx.fillRect(438, 128, 28, 22);
+        ctx.strokeRect(438, 128, 28, 22);
+        // Waist ties
+        ctx.strokeStyle = baseHex;
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(184, 438); ctx.lineTo(98, 464); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(536, 438); ctx.lineTo(622, 464); ctx.stroke();
+        // 2 large front pockets
+        ctx.strokeStyle = stitchColor;
+        ctx.lineWidth = 2;
+        ctx.fillStyle = 'rgba(0,0,0,0.08)';
+        ctx.fillRect(236, 480, 118, 146); ctx.strokeRect(236, 480, 118, 146);
+        ctx.fillRect(366, 480, 118, 146); ctx.strokeRect(366, 480, 118, 146);
+      } else if (id === 'totebag') {
+        // Thick webbing handles (drawn in base strapColor)
+        const sColor = strapColor === 'match' ? baseHex : strapColor;
+        ctx.strokeStyle = sColor;
+        ctx.lineWidth = 28;
+        ctx.lineCap = 'butt';
+        ctx.beginPath();
+        ctx.moveTo(278, 306);
+        ctx.bezierCurveTo(278, 92, 442, 92, 442, 306);
+        ctx.stroke();
+        // X-box reinforcement stitch
+        ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+        ctx.lineWidth = 1.6;
+        [278, 442].forEach(hx => {
+          ctx.strokeRect(hx - 14, 276, 28, 30);
+          ctx.beginPath();
+          ctx.moveTo(hx - 14, 276); ctx.lineTo(hx + 14, 306);
+          ctx.moveTo(hx + 14, 276); ctx.lineTo(hx - 14, 306);
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
+    function renderMockupToCanvas(canvas, opts) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Background
+      if (opts.bg === 'dark') {
+        ctx.fillStyle = '#171717';
+      } else if (opts.bg === 'studio') {
+        const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H*0.5, 480);
+        g.addColorStop(0, '#f0f0f0'); g.addColorStop(1, '#d4d4d4');
+        ctx.fillStyle = g;
+      } else {
+        ctx.fillStyle = '#f8f8f8';
+      }
+      ctx.fillRect(0, 0, W, H);
+
+      const prod = productsData.find(p => p.id === opts.productId) || productsData[0];
+
+      if (opts.mode === 'photo' && opts.photoEl && opts.photoEl.complete && opts.photoEl.naturalWidth > 0) {
+        const ratio = Math.min((W - 60) / opts.photoEl.naturalWidth, (H - 80) / opts.photoEl.naturalHeight);
+        const dw = opts.photoEl.naturalWidth * ratio;
+        const dh = opts.photoEl.naturalHeight * ratio;
+        ctx.drawImage(opts.photoEl, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
+        // Textured 3D garment pipeline
+        // Drop shadow under garment
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 18;
+        buildGarmentPath(ctx, prod.id);
+        ctx.fillStyle = opts.colorHex;
+        ctx.fill();
+        ctx.restore();
+
+        // Clipped multi-layer fabric shading
+        ctx.save();
+        buildGarmentPath(ctx, prod.id);
+        ctx.clip();
+
+        // 1. Base color
+        ctx.fillStyle = opts.colorHex;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Seamless fabric texture overlay
+        const tile = getWeaveTile(prod.weave, opts.weight || '24s');
+        const pat = ctx.createPattern(tile, 'repeat');
+        ctx.globalCompositeOperation = 'soft-light';
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = pat;
+        ctx.fillRect(0, 0, W, H);
+
+        // 3. 3D directional lighting & cloth fold shadows
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.globalAlpha = 0.6;
+        const gradSide = ctx.createLinearGradient(120, 0, 600, 0);
+        gradSide.addColorStop(0, 'rgba(0,0,0,0.34)');
+        gradSide.addColorStop(0.24, 'rgba(0,0,0,0.04)');
+        gradSide.addColorStop(0.5, 'rgba(0,0,0,0)');
+        gradSide.addColorStop(0.76, 'rgba(0,0,0,0.08)');
+        gradSide.addColorStop(1, 'rgba(0,0,0,0.38)');
+        ctx.fillStyle = gradSide;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft organic fold shadows
+        const foldGrad = ctx.createRadialGradient(290, 420, 10, 310, 420, 180);
+        foldGrad.addColorStop(0, 'rgba(0,0,0,0.16)');
+        foldGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = foldGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 4. Specular highlight (keeps pure black visibly textured & 3D!)
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.22;
+        const spec = ctx.createRadialGradient(340, 260, 20, 360, 310, 280);
+        spec.addColorStop(0, 'rgba(255,255,255,0.65)');
+        spec.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = spec;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.restore();
+
+        // 5. Construction hardware & stitch lines
+        drawGarmentConstructionDetails(ctx, prod.id, opts.colorHex, opts.visorColor, opts.strapColor);
+      }
+
+      // 6. Print Area Guide (dashed orange, hidden on export)
+      const box = getPrintBox(prod.id, opts.area);
+      if (opts.showGuide) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(249,115,22,0.85)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+        ctx.strokeRect(box.x - box.w / 2, box.y - box.h / 2, box.w, box.h);
+        ctx.restore();
+      }
+
+      // 7. Custom Uploaded Design & Quick Text
+      const cx = box.x + (opts.offX || 0);
+      const cy = box.y + (opts.offY || 0);
+      if (opts.designImg || opts.quickText) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(((opts.rot || 0) * Math.PI) / 180);
+        ctx.globalAlpha = opts.opacity ?? 0.95;
+
+        if (opts.removeWhite) {
+          ctx.globalCompositeOperation = 'multiply';
+        }
+
+        if (opts.designImg) {
+          const maxDim = Math.min(box.w, box.h) * (opts.scale || 1);
+          const ratio = Math.min(maxDim / opts.designImg.width, maxDim / opts.designImg.height);
+          const iw = opts.designImg.width * ratio;
+          const ih = opts.designImg.height * ratio;
+          ctx.drawImage(opts.designImg, -iw / 2, -ih / 2, iw, ih);
+        }
+
+        if (opts.quickText) {
+          const fs = Math.round(28 * (opts.scale || 1));
+          ctx.font = `800 ${fs}px "Plus Jakarta Sans", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = opts.quickTextColor || '#ffffff';
+          const yOff = opts.designImg ? Math.min(box.w, box.h) * 0.36 * (opts.scale || 1) : 0;
+          ctx.fillText(opts.quickText.toUpperCase(), 0, yOff);
+        }
+
+        // Subtle fabric-blend overlay pass on top of print
+        if (opts.blendFabric && opts.mode === 'textured') {
+          ctx.globalCompositeOperation = 'soft-light';
+          ctx.globalAlpha = 0.25;
+          const tile = getWeaveTile(prod.weave, opts.weight || '24s');
+          ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+          ctx.fillRect(-160, -160, 320, 320);
+        }
+
+        ctx.restore();
+      }
+    }
+
+    // ---------- RENDER STUDIO ----------
+    const studioCanvas = document.getElementById('studioCanvas');
+    let rafId = null;
+    function scheduleStudioRender() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const prod = productsData.find(p => p.id === studio.productId);
+        let photoEl = null;
+        if (studio.mode === 'photo') {
+          const img = document.getElementById(`prodImg_${prod.id}`);
+          if (img) photoEl = img;
+        }
+        renderMockupToCanvas(studioCanvas, {
+          productId: studio.productId,
+          weight: studio.weight,
+          colorHex: studio.color.hex,
+          mode: studio.mode,
+          bg: studio.bg,
+          area: studio.area,
+          designImg: studio.designImg,
+          quickText: studio.quickText,
+          quickTextColor: studio.quickTextColor,
+          scale: studio.scale,
+          offX: studio.offX,
+          offY: studio.offY,
+          rot: studio.rot,
+          opacity: studio.opacity,
+          blendFabric: studio.blendFabric,
+          removeWhite: studio.removeWhite,
+          showGuide: studio.showGuide,
+          visorColor: studio.visorColor,
+          strapColor: studio.strapColor,
+          photoEl
+        });
+        const label = studio.productId === 'tshirt' ? `Cotton Combed ${studio.weight}` : prod.material.split('/')[0].trim();
+        document.getElementById('studioSummaryPill').textContent = `${prod.name} • ${label} • ${studio.color.name}`;
+        document.getElementById('studioColorName').textContent = `${studio.color.name} (${studio.color.hex})`;
+      });
+    }
+
+    // ---------- DRAG & DROP ON CANVAS (Mouse + Touch) ----------
+    let isDragging = false, dragStartX = 0, dragStartY = 0, initOffX = 0, initOffY = 0;
+    studioCanvas.addEventListener('pointerdown', (e) => {
+      if (!studio.designImg && !studio.quickText) return;
+      isDragging = true;
+      const rect = studioCanvas.getBoundingClientRect();
+      dragStartX = ((e.clientX - rect.left) / rect.width) * 720;
+      dragStartY = ((e.clientY - rect.top) / rect.height) * 820;
+      initOffX = studio.offX;
+      initOffY = studio.offY;
+      studioCanvas.setPointerCapture(e.pointerId);
+    });
+    studioCanvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const rect = studioCanvas.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * 720;
+      const cy = ((e.clientY - rect.top) / rect.height) * 820;
+      studio.offX = Math.max(-160, Math.min(160, Math.round(initOffX + (cx - dragStartX))));
+      studio.offY = Math.max(-180, Math.min(180, Math.round(initOffY + (cy - dragStartY))));
+      document.getElementById('ctrlX').value = studio.offX;
+      document.getElementById('ctrlY').value = studio.offY;
+      document.getElementById('valX').textContent = studio.offX;
+      document.getElementById('valY').textContent = studio.offY;
+      scheduleStudioRender();
+    });
+    studioCanvas.addEventListener('pointerup', () => { isDragging = false; });
+
+    // ---------- EXPORT HIGH-RES PNG WITH SPEC STRIP ----------
+    function createExportCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 930;
+      const temp = document.createElement('canvas');
+      temp.width = 720; temp.height = 820;
+      const prod = productsData.find(p => p.id === studio.productId);
+      renderMockupToCanvas(temp, {
+        ...studio,
+        colorHex: studio.color.hex,
+        showGuide: false,
+        photoEl: document.getElementById(`prodImg_${prod.id}`)
+      });
+      const ctx = c.getContext('2d');
+      ctx.drawImage(temp, 0, 0);
+      // Spec strip footer
+      ctx.fillStyle = '#0d0d0d';
+      ctx.fillRect(0, 820, 720, 110);
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(0, 820, 720, 3);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`PEEK ME APPAREL — ${prod.name.toUpperCase()}`, 28, 858);
+      ctx.fillStyle = '#d4d4d4';
+      ctx.font = '14px "Plus Jakarta Sans", sans-serif';
+      const qty = document.getElementById('orderQty').value || 12;
+      const fin = document.getElementById('orderFinishing').value;
+      ctx.fillText(`Warna: ${studio.color.name} (${studio.color.hex})  •  Area: ${studio.area}  •  Qty: ${qty} pcs  •  ${fin}`, 28, 886);
+      ctx.fillStyle = '#a3a3a3';
+      ctx.font = '12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`@peekmeapparel  •  File Desain: ${studio.designName || studio.quickText || 'Belum ada'}`, 28, 910);
+      return c;
+    }
+
+    function downloadExportPng() {
+      const c = createExportCanvas();
+      const link = document.createElement('a');
+      link.download = `peekme-mockup-${studio.productId}.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+      showToast('Mockup PNG resolusi tinggi berhasil diunduh!');
+    }
+
+    async function copyExportImage() {
+      try {
+        const c = createExportCanvas();
+        const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Gambar disalin! Tinggal Ctrl+V di WhatsApp Web.');
+      } catch (err) {
+        showToast('Browser membatasi salin gambar. Silakan klik Download PNG.');
+      }
+    }
+
+    async function shareExportMobile() {
+      try {
+        const c = createExportCanvas();
+        const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+        const files = [new File([blob], `peekme-mockup-${studio.productId}.png`, { type: 'image/png' })];
+        if (studio.designFile) files.push(studio.designFile);
+        if (navigator.canShare && navigator.canShare({ files })) {
+          await navigator.share({ files, text: buildWaText() });
+        } else {
+          showToast('Fitur share file tidak didukung di browser ini. Gunakan Download PNG.');
+        }
+      } catch (err) {
+        showToast('Berbagi file dibatalkan.');
+      }
+    }
+
+    function buildWaText() {
+      const prod = productsData.find(p => p.id === studio.productId);
+      const name = document.getElementById('orderName').value.trim() || '-';
+      const qty = document.getElementById('orderQty').value || 12;
+      const fin = document.getElementById('orderFinishing').value;
+      const notes = document.getElementById('orderNotes').value.trim() || '-';
+      const mat = studio.productId === 'tshirt' ? `Cotton Combed ${studio.weight}` : prod.material;
+      return [
+        'Halo Peek Me Apparel (@peekmeapparel), saya ingin konsultasi pesanan custom:',
+        `- Nama / Brand: ${name}`,
+        `- Produk: ${prod.name}`,
+        `- Bahan/Ketebalan: ${mat}`,
+        `- Warna: ${studio.color.name} (${studio.color.hex})`,
+        `- Area Cetak: ${studio.area}`,
+        `- Finishing: ${fin}`,
+        `- Jumlah: ${qty} pcs`,
+        `- File Desain: ${studio.designName || '-'}`,
+        `- Teks Custom: ${studio.quickText || '-'}`,
+        `- Catatan: ${notes}`,
+        '',
+        '(Saya akan melampirkan file mockup PNG & desain di chat ini.)'
+      ].join('\n');
+    }
+
+    // ---------- UI RENDERERS ----------
+    function renderHero() {
+      const s = heroSlides[currentHero];
+      document.getElementById('heroKicker').textContent = s.kicker;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroSubtitle').textContent = s.subtitle;
+      const cta = document.getElementById('heroPrimaryCta');
+      cta.textContent = s.ctaText; cta.href = s.ctaHref;
+      document.getElementById('heroVisualBadge').textContent = s.badge;
+
+      document.getElementById('heroIndicators').innerHTML = heroSlides.map((_, i) => `
+        <button type="button" onclick="setHero(${i})" class="h-[3px] transition-all ${i === currentHero ? 'w-10 bg-[#f97316]' : 'w-6 bg-white/30'}" aria-label="Slide ${i+1}"></button>
+      `).join('');
+
+      // Draw macro hero texture canvas
+      const hc = document.getElementById('heroTextureCanvas');
+      const hctx = hc.getContext('2d');
+      hctx.fillStyle = s.color;
+      hctx.fillRect(0, 0, hc.width, hc.height);
+      const tile = getWeaveTile(s.weave, s.weight);
+      hctx.save();
+      hctx.globalCompositeOperation = 'soft-light';
+      hctx.globalAlpha = 0.7;
+      hctx.fillStyle = hctx.createPattern(tile, 'repeat');
+      hctx.fillRect(0, 0, hc.width, hc.height);
+      hctx.restore();
+    }
+    function setHero(i) { currentHero = (i + heroSlides.length) % heroSlides.length; renderHero(); }
+    function startHeroAuto() {
+      if (heroTimer) clearInterval(heroTimer);
+      heroTimer = setInterval(() => setHero(currentHero + 1), 6000);
+    }
+
+    function renderCatalogFilters() {
+      const cats = ['Semua', 'T-Shirt', 'Polo Shirt', 'Jaket & Hoodie', 'Caps & Hat', 'Apron', 'Tote Bag'];
+      document.getElementById('catalogFilters').innerHTML = cats.map(cat => `
+        <button type="button" onclick="setCatalogFilter('${cat}')" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors ${catalogFilter === cat ? 'border-[#f97316] text-[#0d0d0d]' : 'border-transparent text-[#737373] hover:text-[#0d0d0d]'}">${cat}</button>
+      `).join('');
+    }
+    function setCatalogFilter(cat) { catalogFilter = cat; renderCatalogFilters(); renderProducts(); }
+
+    function renderProducts() {
+      const list = catalogFilter === 'Semua' ? productsData : productsData.filter(p => p.category === catalogFilter);
+      document.getElementById('productGrid').innerHTML = list.map(p => {
+        const src = localOverrides[p.file] || p.file;
+        return `
+          <div class="bg-white border border-[#d4d4d4] hover:border-[#0d0d0d] transition-all flex flex-col justify-between group">
+            <div class="relative aspect-square bg-[#f2f2f2] overflow-hidden flex items-center justify-center">
+              <img id="prodImg_${p.id}" src="${src}" alt="${p.name}" class="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-105" onerror="handleProdImgError(this, '${p.id}')" />
+              <canvas id="prodFallback_${p.id}" width="420" height="480" class="hidden w-full h-full object-contain p-2"></canvas>
+              <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#0d0d0d] px-2 py-1 border border-[#d4d4d4]">${p.category}</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between">
+              <div>
+                <h3 class="text-base font-extrabold text-[#0d0d0d] leading-snug mb-1">${p.name}</h3>
+                <p class="text-[11px] font-semibold text-[#525252] mb-2">${p.material}</p>
+                <p class="text-[11px] text-[#737373] line-clamp-2 mb-4">${p.portfolio}</p>
+              </div>
+              <div class="flex gap-2 pt-3 border-t border-[#f2f2f2]">
+                <button type="button" onclick="openDetailModal('${p.id}')" class="flex-1 py-2 text-[11px] font-bold uppercase tracking-wider border border-[#d4d4d4] text-[#2e2e2e] hover:border-[#0d0d0d]">Detail Bahan</button>
+                <button type="button" onclick="jumpToStudio('${p.id}')" class="flex-1 py-2 text-[11px] font-bold uppercase tracking-wider bg-[#0d0d0d] text-white border border-[#0d0d0d] hover:border-[#f97316]">Simulasikan</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleProdImgError(img, id) {
+      img.style.display = 'none';
+      const cv = document.getElementById(`prodFallback_${id}`);
+      if (!cv) return;
+      cv.classList.remove('hidden');
+      const prod = productsData.find(p => p.id === id);
+      renderMockupToCanvas(cv, {
+        productId: id,
+        weight: '24s',
+        colorHex: prod.defaultColor,
+        mode: 'textured',
+        bg: 'studio',
+        area: prod.areas[0],
+        showGuide: false,
+        visorColor: '#5c1e26',
+        strapColor: '#1d4ed8'
+      });
+    }
+
+    function openDetailModal(id) {
+      const p = productsData.find(x => x.id === id);
+      document.getElementById('detailModalBody').innerHTML = `
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#f97316] mb-1">${p.category}</p>
+        <h3 class="text-xl font-extrabold text-[#0d0d0d] mb-3">${p.name}</h3>
+        <div class="space-y-2 text-sm text-[#2e2e2e] border-t border-[#f2f2f2] pt-3">
+          <p><strong>Portofolio:</strong> ${p.portfolio}</p>
+          <p><strong>Rekomendasi Bahan:</strong> ${p.material}</p>
+          <p><strong>Opsi Cetak:</strong> ${p.printing}</p>
+          <p><strong>Minimum Order:</strong> ${p.minOrder}</p>
+          <p class="text-xs text-[#737373] font-mono pt-1">File lokal: ${p.file}</p>
+        </div>
+        <button type="button" onclick="document.getElementById('detailModal').classList.add('hidden'); jumpToStudio('${p.id}')" class="mt-5 w-full py-3 bg-[#0d0d0d] text-white text-xs font-bold uppercase tracking-wider hover:border-[#f97316]">Simulasikan di Studio Custom →</button>
+      `;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function jumpToStudio(prodId) {
+      studio.productId = prodId;
+      document.getElementById('studioProduct').value = prodId;
+      const p = productsData.find(x => x.id === prodId);
+      const foundCol = colorsData.find(c => c.hex.toLowerCase() === p.defaultColor.toLowerCase());
+      if (foundCol) studio.color = foundCol;
+      syncStudioControlsForProduct();
+      scheduleStudioRender();
+      document.getElementById('custom').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function syncStudioControlsForProduct() {
+      const p = productsData.find(x => x.id === studio.productId);
+      document.getElementById('tshirtWeightWrap').classList.toggle('hidden', studio.productId !== 'tshirt');
+      document.getElementById('capVisorWrap').classList.toggle('hidden', studio.productId !== 'cap');
+      document.getElementById('toteStrapWrap').classList.toggle('hidden', studio.productId !== 'totebag');
+      const areaSel = document.getElementById('printArea');
+      areaSel.innerHTML = p.areas.map(a => `<option value="${a}">${a}</option>`).join('');
+      studio.area = p.areas[0];
+    }
+
+    function renderEdu() {
+      const d = eduSpecs[eduWeight];
+      document.getElementById('macroLabel').textContent = `ANYAMAN MAKRO: ${eduWeight}`;
+      const mc = document.getElementById('macroWeaveCanvas');
+      const mctx = mc.getContext('2d');
+      mctx.fillStyle = '#2e2e2e';
+      mctx.fillRect(0, 0, mc.width, mc.height);
+      const tile = getWeaveTile('jersey', eduWeight);
+      mctx.save();
+      mctx.scale(2.2, 2.2);
+      mctx.globalCompositeOperation = 'soft-light';
+      mctx.globalAlpha = 0.85;
+      mctx.fillStyle = mctx.createPattern(tile, 'repeat');
+      mctx.fillRect(0, 0, mc.width, mc.height);
+      mctx.restore();
+
+      document.getElementById('eduDetailCard').innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-[#0d0d0d]">${d.title}</h3>
+          <span class="text-xs font-mono font-bold px-2.5 py-1 bg-[#0d0d0d] text-white">${d.gsm}</span>
+        </div>
+        <p class="text-sm text-[#525252]">${d.desc}</p>
+        <div class="space-y-2.5 pt-2">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Tingkat Ketebalan</span><span>${d.thickness}%</span></div>
+            <div class="w-full h-2 bg-[#d4d4d4]"><div class="h-full bg-[#0d0d0d] border-r-2 border-r-[#f97316]" style="width:${d.thickness}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Tingkat Kesejukan</span><span>${d.cool}%</span></div>
+            <div class="w-full h-2 bg-[#d4d4d4]"><div class="h-full bg-[#525252] border-r-2 border-r-[#f97316]" style="width:${d.cool}%"></div></div>
+          </div>
+        </div>
+        <p class="text-xs text-[#2e2e2e] bg-white border border-[#d4d4d4] border-l-2 border-l-[#f97316] p-3"><strong>Rekomendasi Penggunaan:</strong> ${d.rec}</p>
+      `;
+    }
+
+    function renderMatrix() {
+      document.getElementById('matrixTableBody').innerHTML = productsData.map(p => `
+        <tr class="hover:bg-[#f8f8f8]">
+          <td class="py-3 px-4 font-bold text-[#0d0d0d]">${p.name}</td>
+          <td class="py-3 px-4 text-[#2e2e2e]">${p.material}</td>
+          <td class="py-3 px-4 text-[#525252]">${p.printing}</td>
+          <td class="py-3 px-4 text-xs font-semibold text-[#525252]">${p.minOrder}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderColors() {
+      const tones = ['Semua', 'Netral', 'Muted', 'Bold'];
+      document.getElementById('colorFilterBtns').innerHTML = tones.map(t => `
+        <button type="button" onclick="colorFilter='${t}'; renderColors();" class="px-3 py-1 border-b-2 ${colorFilter === t ? 'border-[#f97316] text-[#0d0d0d]' : 'border-transparent text-[#737373]'}">${t}</button>
+      `).join('');
+
+      const list = colorFilter === 'Semua' ? colorsData : colorsData.filter(c => c.tone === colorFilter);
+      document.getElementById('swatchGrid').innerHTML = list.map(c => `
+        <button type="button" onclick="pickColor('${c.name}')" class="text-left group">
+          <div class="w-full aspect-square border ${activeColor.name === c.name ? 'border-2 border-[#f97316] scale-[1.03]' : 'border-[#d4d4d4] group-hover:border-[#0d0d0d]'}" style="background:${c.hex}"></div>
+          <p class="text-[10px] font-semibold mt-1 truncate text-[#2e2e2e]">${c.name}</p>
+        </button>
+      `).join('');
+
+      document.getElementById('studioMiniSwatches').innerHTML = colorsData.map(c => `
+        <button type="button" onclick="pickColor('${c.name}')" title="${c.name}" class="w-full aspect-square border ${studio.color.name === c.name ? 'border-2 border-[#f97316] scale-110' : 'border-[#d4d4d4]'}" style="background:${c.hex}"></button>
+      `).join('');
+    }
+    function pickColor(name) {
+      const c = colorsData.find(x => x.name === name);
+      if (!c) return;
+      activeColor = c; studio.color = c;
+      document.getElementById('activeColorBox').style.background = c.hex;
+      document.getElementById('activeColorTone').textContent = c.tone;
+      document.getElementById('activeColorTitle').textContent = c.name;
+      document.getElementById('activeColorHex').textContent = c.hex;
+      renderColors();
+      scheduleStudioRender();
+    }
+
+    function renderFaq() {
+      document.getElementById('faqList').innerHTML = faqData.map((f, i) => `
+        <div class="faq-item bg-white border border-[#d4d4d4] ${i === 0 ? 'open' : ''}">
+          <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-[#0d0d0d]">
+            <span>${f.q}</span>
+            <svg class="faq-chevron w-4 h-4 text-[#f97316] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-content px-5"><p class="text-sm text-[#525252] pb-4 leading-relaxed">${f.a}</p></div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- LOCAL ASSET MANAGER ----------
+    function renderAssetManager() {
+      const items = [{ key: 'WhatsApp Image 2026-12-10 at 10.11.53.jpeg', label: 'Logo Peek Me Apparel' }, ...productsData.map(p => ({ key: p.file, label: p.name }))];
+      document.getElementById('assetList').innerHTML = items.map(it => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#f8f8f8] border border-[#d4d4d4] p-3">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-[#0d0d0d]">${it.label}</p>
+            <p class="text-[10px] text-[#737373] font-mono truncate">${it.key}</p>
+          </div>
+          <label class="shrink-0 inline-block px-3 py-1.5 bg-[#0d0d0d] text-white text-[11px] font-bold uppercase tracking-wider cursor-pointer hover:border-[#f97316] border border-[#0d0d0d]">
+            Pilih Foto
+            <input type="file" accept="image/*" class="hidden" onchange="applyLocalAsset('${it.key}', this.files[0])" />
+          </label>
+        </div>
+      `).join('');
+    }
+    function applyLocalAsset(key, file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      localOverrides[key] = url;
+      if (key === 'WhatsApp Image 2026-12-10 at 10.11.53.jpeg') {
+        const logo = document.getElementById('brandLogoImg');
+        logo.src = url; logo.style.display = 'block';
+        document.getElementById('brandLogoFallback').style.display = 'none';
+      } else {
+        renderProducts();
+      }
+      showToast('Foto lokal berhasil diperbarui di halaman!');
+    }
+
+    // ---------- CART ----------
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      badge.classList.toggle('hidden', cart.length === 0);
+      badge.textContent = cart.length;
+      const wrap = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        wrap.innerHTML = '<p class="text-sm text-[#737373] text-center py-10">Keranjang kosong. Tambahkan mockup dari Studio Custom.</p>';
+        return;
+      }
+      wrap.innerHTML = cart.map((it, idx) => `
+        <div class="flex gap-3 bg-[#f8f8f8] border border-[#d4d4d4] p-3 relative">
+          <img src="${it.thumb}" alt="Mockup" class="w-16 h-20 object-contain bg-white border border-[#d4d4d4]" />
+          <div class="text-xs space-y-0.5 pr-5">
+            <p class="font-bold text-[#0d0d0d]">${it.product} (${it.qty} pcs)</p>
+            <p class="text-[#525252]">${it.material}</p>
+            <p class="text-[#525252]">${it.color} • ${it.finishing}</p>
+            <p class="text-[#737373]">Desain: ${it.designName}</p>
+          </div>
+          <button type="button" onclick="cart.splice(${idx},1); updateCartUI();" class="absolute top-2 right-2 text-lg text-[#737373] hover:text-[#0d0d0d]">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    // ---------- TOAST ----------
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    document.getElementById('heroPrev').onclick = () => setHero(currentHero - 1);
+    document.getElementById('heroNext').onclick = () => setHero(currentHero + 1);
+    document.getElementById('heroStage').addEventListener('mouseenter', () => clearInterval(heroTimer));
+    document.getElementById('heroStage').addEventListener('mouseleave', startHeroAuto);
+
+    document.getElementById('mobileMenuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+    document.querySelectorAll('.mobile-nav-link').forEach(a => a.onclick = () => document.getElementById('mobileMenu').classList.add('hidden'));
+
+    document.getElementById('openSearchBtn').onclick = () => { document.getElementById('searchModal').classList.remove('hidden'); document.getElementById('searchInput').focus(); };
+    document.getElementById('closeSearchBtn').onclick = () => document.getElementById('searchModal').classList.add('hidden');
+    document.getElementById('searchInput').oninput = (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const box = document.getElementById('searchResults');
+      if (!q) { box.innerHTML = '<p class="text-xs text-[#737373] p-3">Ketik produk, kain, atau nama warna...</p>'; return; }
+      const pM = productsData.filter(p => p.name.toLowerCase().includes(q) || p.material.toLowerCase().includes(q));
+      const cM = colorsData.filter(c => c.name.toLowerCase().includes(q));
+      box.innerHTML = [
+        ...pM.map(p => `<button type="button" onclick="document.getElementById('searchModal').classList.add('hidden'); jumpToStudio('${p.id}')" class="w-full text-left px-3 py-2 hover:bg-[#f8f8f8] flex justify-between"><span><strong class="text-sm">${p.name}</strong><br><span class="text-xs text-[#525252]">${p.material}</span></span><span class="text-[10px] font-bold text-[#f97316] uppercase">Produk</span></button>`),
+        ...cM.map(c => `<button type="button" onclick="document.getElementById('searchModal').classList.add('hidden'); pickColor('${c.name}'); document.getElementById('custom').scrollIntoView({behavior:'smooth'})" class="w-full text-left px-3 py-2 hover:bg-[#f8f8f8] flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-4 h-4 border" style="background:${c.hex}"></span><span class="text-sm font-semibold">${c.name}</span></span><span class="text-[10px] font-bold text-[#737373] uppercase">Warna</span></button>`)
+      ].join('') || '<p class="text-xs text-[#737373] p-3">Tidak ada hasil ditemukan.</p>';
+    };
+
+    document.getElementById('closeDetailBtn').onclick = () => document.getElementById('detailModal').classList.add('hidden');
+    document.getElementById('openAssetManagerBtn').onclick = () => { renderAssetManager(); document.getElementById('assetModal').classList.remove('hidden'); };
+    document.getElementById('closeAssetBtn').onclick = () => document.getElementById('assetModal').classList.add('hidden');
+
+    document.getElementById('openCartBtn').onclick = () => document.getElementById('cartDrawer').classList.remove('hidden');
+    document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('hidden');
+    document.getElementById('cartOverlay').onclick = () => document.getElementById('cartDrawer').classList.add('hidden');
+
+    document.querySelectorAll('.studio-mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        studio.mode = btn.dataset.mode;
+        document.querySelectorAll('.studio-mode-btn').forEach(b => {
+          b.className = b === btn
+            ? 'studio-mode-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-[#0d0d0d] text-white transition-colors'
+            : 'studio-mode-btn px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#525252] hover:text-[#0d0d0d] transition-colors';
+        });
+        scheduleStudioRender();
+      };
+    });
+
+    document.querySelectorAll('.bg-btn').forEach(btn => {
+      btn.onclick = () => {
+        studio.bg = btn.dataset.bg;
+        document.querySelectorAll('.bg-btn').forEach(b => b.style.borderColor = b === btn ? '#0d0d0d' : '#d4d4d4');
+        scheduleStudioRender();
+      };
+    });
+
+    document.getElementById('studioProduct').onchange = (e) => jumpToStudio(e.target.value);
+    document.querySelectorAll('.weight-btn').forEach(btn => {
+      btn.onclick = () => {
+        studio.weight = btn.dataset.weight;
+        document.querySelectorAll('.weight-btn').forEach(b => {
+          b.className = b === btn
+            ? 'weight-btn py-2 text-xs font-bold border border-[#0d0d0d] bg-[#0d0d0d] text-white'
+            : 'weight-btn py-2 text-xs font-bold border border-[#d4d4d4] bg-[#f8f8f8] text-[#2e2e2e]';
+        });
+        scheduleStudioRender();
+      };
+    });
+    document.getElementById('capVisorColor').onchange = (e) => { studio.visorColor = e.target.value; scheduleStudioRender(); };
+    document.getElementById('toteStrapColor').onchange = (e) => { studio.strapColor = e.target.value; scheduleStudioRender(); };
+    document.getElementById('printArea').onchange = (e) => { studio.area = e.target.value; scheduleStudioRender(); };
+    document.getElementById('quickText').oninput = (e) => { studio.quickText = e.target.value; scheduleStudioRender(); };
+    document.getElementById('quickTextColor').oninput = (e) => { studio.quickTextColor = e.target.value; scheduleStudioRender(); };
+
+    // Upload Design
+    document.getElementById('designFileInput').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > 10 * 1024 * 1024) { showToast('Ukuran file maksimal 10 MB.'); return; }
+      const img = new Image();
+      img.onload = () => {
+        studio.designImg = img;
+        studio.designFile = f;
+        studio.designName = f.name;
+        document.getElementById('uploadedFileName').textContent = f.name;
+        document.getElementById('uploadedFileInfo').classList.remove('hidden');
+        scheduleStudioRender();
+        showToast('Desain berhasil diunggah ke mockup!');
+      };
+      img.src = URL.createObjectURL(f);
+    };
+    document.getElementById('removeDesignBtn').onclick = () => {
+      studio.designImg = null; studio.designFile = null; studio.designName = '';
+      document.getElementById('designFileInput').value = '';
+      document.getElementById('uploadedFileInfo').classList.add('hidden');
+      scheduleStudioRender();
+    };
+
+    // Transform sliders
+    document.getElementById('ctrlScale').oninput = (e) => { studio.scale = e.target.value / 100; document.getElementById('valScale').textContent = `${e.target.value}%`; scheduleStudioRender(); };
+    document.getElementById('ctrlX').oninput = (e) => { studio.offX = parseInt(e.target.value, 10); document.getElementById('valX').textContent = e.target.value; scheduleStudioRender(); };
+    document.getElementById('ctrlY').oninput = (e) => { studio.offY = parseInt(e.target.value, 10); document.getElementById('valY').textContent = e.target.value; scheduleStudioRender(); };
+    document.getElementById('ctrlRot').oninput = (e) => { studio.rot = parseInt(e.target.value, 10); document.getElementById('valRot').textContent = `${e.target.value}°`; scheduleStudioRender(); };
+    document.getElementById('ctrlOpacity').oninput = (e) => { studio.opacity = e.target.value / 100; document.getElementById('valOpacity').textContent = `${e.target.value}%`; scheduleStudioRender(); };
+    document.getElementById('resetTransformBtn').onclick = () => {
+      studio.scale = 1; studio.offX = 0; studio.offY = 0; studio.rot = 0; studio.opacity = 0.95;
+      document.getElementById('ctrlScale').value = 100; document.getElementById('valScale').textContent = '100%';
+      document.getElementById('ctrlX').value = 0; document.getElementById('valX').textContent = '0';
+      document.getElementById('ctrlY').value = 0; document.getElementById('valY').textContent = '0';
+      document.getElementById('ctrlRot').value = 0; document.getElementById('valRot').textContent = '0°';
+      document.getElementById('ctrlOpacity').value = 95; document.getElementById('valOpacity').textContent = '95%';
+      scheduleStudioRender();
+    };
+
+    document.getElementById('chkBlendFabric').onchange = (e) => { studio.blendFabric = e.target.checked; scheduleStudioRender(); };
+    document.getElementById('chkRemoveWhite').onchange = (e) => { studio.removeWhite = e.target.checked; scheduleStudioRender(); };
+    document.getElementById('chkShowGuide').onchange = (e) => { studio.showGuide = e.target.checked; scheduleStudioRender(); };
+
+    document.getElementById('orderQty').oninput = (e) => {
+      const q = parseInt(e.target.value || '1', 10);
+      document.getElementById('qtyNotice').innerHTML = q >= 12
+        ? `${q} pcs termasuk <strong>Produksi Custom Standar</strong> (min. 12 pcs).`
+        : `${q} pcs: Custom standar min. 12 pcs; khusus <strong>Corporate/Sample tersedia mulai 1 pcs</strong>.`;
+    };
+
+    document.getElementById('downloadMockupBtn').onclick = downloadExportPng;
+    document.getElementById('copyMockupBtn').onclick = copyExportImage;
+    document.getElementById('shareMobileBtn').onclick = shareExportMobile;
+
+    document.getElementById('openWaModalBtn').onclick = () => {
+      const c = createExportCanvas();
+      document.getElementById('waPreviewThumb').src = c.toDataURL('image/png');
+      const txt = buildWaText();
+      document.getElementById('waMessageBox').value = txt;
+      document.getElementById('waOpenChatLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+      document.getElementById('waModal').classList.remove('hidden');
+    };
+    document.getElementById('closeWaModalBtn').onclick = () => document.getElementById('waModal').classList.add('hidden');
+    document.getElementById('waDownloadPngBtn').onclick = downloadExportPng;
+    document.getElementById('waCopyImgBtn').onclick = copyExportImage;
+
+    document.getElementById('addToCartBtn').onclick = () => {
+      const prod = productsData.find(p => p.id === studio.productId);
+      const thumb = createExportCanvas().toDataURL('image/png');
+      cart.push({
+        product: prod.name,
+        material: studio.productId === 'tshirt' ? `Cotton Combed ${studio.weight}` : prod.material.split('/')[0].trim(),
+        color: studio.color.name,
+        qty: document.getElementById('orderQty').value || 12,
+        finishing: document.getElementById('orderFinishing').value,
+        designName: studio.designName || studio.quickText || '-',
+        thumb
+      });
+      updateCartUI();
+      showToast('Mockup ditambahkan ke Keranjang Pesanan!');
+    };
+
+    document.getElementById('checkoutCartWaBtn').onclick = () => {
+      if (cart.length === 0) { showToast('Keranjang masih kosong.'); return; }
+      const lines = cart.map((c, i) => `${i+1}. ${c.product} (${c.qty} pcs) - ${c.material}, ${c.color}, ${c.finishing}, Desain: ${c.designName}`).join('\n');
+      const msg = `Halo Peek Me Apparel, berikut rekap pesanan custom saya:\n${lines}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    document.querySelectorAll('.edu-tab').forEach(btn => {
+      btn.onclick = () => {
+        eduWeight = btn.dataset.edu;
+        document.querySelectorAll('.edu-tab').forEach(b => {
+          b.className = b === btn
+            ? 'edu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#0d0d0d] bg-[#0d0d0d] text-white border-b-2 border-b-[#f97316]'
+            : 'edu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider border border-[#d4d4d4] bg-[#f8f8f8] text-[#2e2e2e]';
+        });
+        renderEdu();
+      };
+    });
+
+    document.getElementById('tryColorStudioBtn').onclick = () => {
+      document.getElementById('custom').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Warna ${activeColor.name} aktif di Studio Custom.`);
+    };
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHero();
+      startHeroAuto();
+      renderCatalogFilters();
+      renderProducts();
+      renderMatrix();
+      renderEdu();
+      renderColors();
+      renderFaq();
+      syncStudioControlsForProduct();
+      scheduleStudioRender();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

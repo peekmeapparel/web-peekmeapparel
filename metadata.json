@@ -1,0 +1,6 @@
+{
+  "name": "Peek Me Apparel",
+  "description": "Custom apparel, merchandise, dan pusat edukasi kain satu pintu — Cotton Combed 20s/24s/30s, color catalog interaktif, dan studio mockup custom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Open Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-brand-black: #0d0d0d;
+  --color-brand-dark: #171717;
+  --color-brand-gray9: #2e2e2e;
+  --color-brand-gray6: #525252;
+  --color-brand-gray5: #737373;
+  --color-brand-gray3: #d4d4d4;
+  --color-brand-gray1: #f2f2f2;
+  --color-brand-off: #f8f8f8;
+  --color-brand-orange: #f97316;
+  --color-brand-orange-dark: #ea580c;
+  --color-brand-gold: #e4cea4;
+}
+
+/* Crisp nav underline with thin orange accent */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: #f97316;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Subtle knit pattern for dark hero backdrop */
+.hero-knit-bg {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px, transparent 1px, transparent 4px);
+}
+
+/* FAQ Accordion */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.32s ease;
+}
+.faq-item.open .faq-content {
+  max-height: 360px;
+}
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Range slider styling (monochrome + tiny orange thumb ring) */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #d4d4d4;
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0d0d0d;
+  border: 2px solid #f97316;
+  cursor: pointer;
+}
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0d0d0d;
+  border: 2px solid #f97316;
+  cursor: pointer;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f2f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Touch drag prevention on studio canvas */
+.studio-canvas {
+  touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after,
+  .faq-content,
+  .faq-chevron {
+    transition: none;
+  }
+}
